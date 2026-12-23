@@ -92,7 +92,7 @@ export default function ContactForm() {
     <form
       onSubmit={handleSubmit}
       noValidate
-      className="rounded-xl border border-slate-200 bg-white p-6 shadow-xs sm:p-8"
+      className="rounded-xl border border-slate-200 bg-white p-6 shadow-xs dark:border-slate-800 dark:bg-slate-900 sm:p-8"
     >
       <div
         aria-hidden="true"
@@ -112,7 +112,10 @@ export default function ContactForm() {
 
       <div className="space-y-5">
         <div>
-          <label htmlFor="name" className="block text-sm font-medium text-slate-900">
+          <label
+            htmlFor="name"
+            className="block text-sm font-medium text-slate-900 dark:text-slate-100"
+          >
             Name
           </label>
           <input
@@ -126,12 +129,15 @@ export default function ContactForm() {
             onChange={handleChange}
             disabled={submitting}
             placeholder="Your name"
-            className="mt-1.5 block w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-brand disabled:opacity-60"
+            className="mt-1.5 block w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-brand disabled:opacity-60 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:border-teal-400"
           />
         </div>
 
         <div>
-          <label htmlFor="email" className="block text-sm font-medium text-slate-900">
+          <label
+            htmlFor="email"
+            className="block text-sm font-medium text-slate-900 dark:text-slate-100"
+          >
             Email
           </label>
           <input
@@ -145,16 +151,19 @@ export default function ContactForm() {
             onChange={handleChange}
             disabled={submitting}
             placeholder="you@example.com"
-            className="mt-1.5 block w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-brand disabled:opacity-60"
+            className="mt-1.5 block w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-brand disabled:opacity-60 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:border-teal-400"
           />
         </div>
 
         <div>
           <div className="flex items-center justify-between">
-            <label htmlFor="message" className="block text-sm font-medium text-slate-900">
+            <label
+              htmlFor="message"
+              className="block text-sm font-medium text-slate-900 dark:text-slate-100"
+            >
               Message
             </label>
-            <span className="font-mono text-xs text-slate-500">
+            <span className="font-mono text-xs text-slate-500 dark:text-slate-400">
               {form.message.length}/2000
             </span>
           </div>
@@ -168,7 +177,7 @@ export default function ContactForm() {
             onChange={handleChange}
             disabled={submitting}
             placeholder="Tell me about the role, project, or question..."
-            className="mt-1.5 block w-full resize-y rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-brand disabled:opacity-60"
+            className="mt-1.5 block w-full resize-y rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-brand disabled:opacity-60 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:border-teal-400"
           />
         </div>
       </div>
@@ -177,9 +186,9 @@ export default function ContactForm() {
         <div
           role="status"
           aria-live="polite"
-          className="mt-5 flex items-start gap-2.5 rounded-lg border border-teal-200 bg-teal-50 px-4 py-3 text-sm text-teal-900"
+          className="mt-5 flex items-start gap-2.5 rounded-lg border border-teal-200 bg-teal-50 px-4 py-3 text-sm text-teal-900 dark:border-teal-800 dark:bg-teal-950/60 dark:text-teal-200"
         >
-          <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-brand" aria-hidden="true" />
+          <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-brand dark:text-teal-400" aria-hidden="true" />
           <p>{status.text}</p>
         </div>
       )}
@@ -187,9 +196,9 @@ export default function ContactForm() {
       {status.type === "error" && (
         <div
           role="alert"
-          className="mt-5 flex items-start gap-2.5 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-900"
+          className="mt-5 flex items-start gap-2.5 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-900 dark:border-red-900 dark:bg-red-950/60 dark:text-red-200"
         >
-          <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-red-700" aria-hidden="true" />
+          <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-red-700 dark:text-red-400" aria-hidden="true" />
           <p>{status.text}</p>
         </div>
       )}

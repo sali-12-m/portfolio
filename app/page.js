@@ -4,16 +4,18 @@ import Hero from "@/components/home/Hero";
 import About from "@/components/home/About";
 import Experience from "@/components/home/Experience";
 import ProjectCard from "@/components/projects/ProjectCard";
-import { getFeaturedProjects } from "@/data/projects";
+import { getFeaturedProjects } from "@/lib/projects";
 import { site } from "@/data/site";
+
+export const revalidate = 60;
 
 export const metadata = {
   title: `${site.name} — ${site.role}`,
   description: site.pitch,
 };
 
-export default function HomePage() {
-  const featured = getFeaturedProjects();
+export default async function HomePage() {
+  const featured = await getFeaturedProjects();
 
   return (
     <>
@@ -28,17 +30,17 @@ export default function HomePage() {
           <div>
             <h2
               id="featured-heading"
-              className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl"
+              className="text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100 sm:text-3xl"
             >
               Featured Projects
             </h2>
-            <p className="mt-2 text-sm text-slate-600 sm:text-base">
+            <p className="mt-2 text-sm text-slate-600 dark:text-slate-400 sm:text-base">
               Selected builds showing frontend polish, database work, and backend APIs.
             </p>
           </div>
           <Link
             href="/projects"
-            className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand transition-colors hover:text-brand-hover"
+            className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand transition-colors hover:text-brand-hover dark:text-teal-400 dark:hover:text-teal-300"
           >
             All projects
             <ArrowRight className="h-4 w-4" aria-hidden="true" />

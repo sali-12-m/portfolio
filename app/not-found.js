@@ -4,11 +4,11 @@ import { ArrowLeft } from "lucide-react";
 export default function NotFound() {
   return (
     <section className="mx-auto flex max-w-2xl flex-col items-center justify-center px-4 py-24 text-center sm:px-6">
-      <p className="font-mono text-sm font-semibold text-brand">404</p>
-      <h1 className="mt-2 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
+      <p className="font-mono text-sm font-semibold text-brand dark:text-teal-400">404</p>
+      <h1 className="mt-2 text-3xl font-bold tracking-tight text-slate-900 dark:text-slate-100 sm:text-4xl">
         Page not found
       </h1>
-      <p className="mt-3 text-base text-slate-600">
+      <p className="mt-3 text-base text-slate-600 dark:text-slate-400">
         The page you are looking for does not exist or may have moved.
       </p>
       <Link
