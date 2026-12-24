@@ -23,13 +23,12 @@ export default function About() {
 
             {site.cvUrl && (
               <a
-                href={site.cvUrl}
-                download
-                className="mt-6 inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-900 transition-colors hover:border-brand hover:text-brand dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:hover:border-teal-400 dark:hover:text-teal-300"
-              >
-                <Download className="h-4 w-4" aria-hidden="true" />
-                Download CV
-              </a>
+  href="/api/cv"
+  className="mt-6 inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-900 transition-colors hover:border-brand hover:text-brand dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:hover:border-teal-400 dark:hover:text-teal-300"
+>
+  <Download className="h-4 w-4" aria-hidden="true" />
+  Download CV
+</a>
             )}
           </div>
 

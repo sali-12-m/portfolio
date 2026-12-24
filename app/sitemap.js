@@ -1,6 +1,3 @@
-export default function sitemap() {
-  return [];
-}
 import { getAllProjects } from "@/lib/projects";
 import { getPublishedPosts } from "@/lib/posts";
 
