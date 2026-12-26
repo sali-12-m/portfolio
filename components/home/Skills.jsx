@@ -1,38 +1,49 @@
 import { site } from "@/data/site";
 
-export default function Experience() {
+export default function Skills() {
   return (
     <section
-      id="experience"
-      className="border-t border-slate-200 bg-white"
-      aria-labelledby="experience-heading"
+      id="skills"
+      className="w-full border-b border-editorial-paper-line px-[clamp(1.25rem,4vw,4.5rem)] py-[clamp(4.5rem,8vw,7.5rem)] dark:border-editorial-line"
+      aria-labelledby="skills-heading"
     >
-      <div className="mx-auto max-w-5xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
+      <div className="mb-[clamp(2.5rem,5vw,4rem)] grid grid-cols-1 items-baseline gap-4 lg:grid-cols-[minmax(160px,0.3fr)_minmax(0,1fr)] lg:gap-[clamp(2rem,5vw,5rem)]">
+        <span className="font-mono text-[0.8rem] font-medium uppercase tracking-[0.08em] text-editorial-ocean dark:text-[#7cc4fa]">
+          02 / Skills
+        </span>
         <h2
-          id="experience-heading"
-          className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl"
+          id="skills-heading"
+          className="text-[clamp(2rem,3.6vw,3.2rem)] font-bold leading-[1.08] tracking-[-0.03em] text-[#11162a] dark:text-[#eef2ff]"
         >
-          Experience &amp; Education
+          Core technical foundations.
         </h2>
+      </div>
 
-        <ol className="mt-8 space-y-6 border-l-2 border-slate-200 pl-6">
-          {site.experience.map((item) => (
-            <li key={item.title} className="relative">
-              <span
-                aria-hidden="true"
-                className="absolute -left-[31px] top-1.5 h-3 w-3 rounded-full border-2 border-white bg-brand"
-              />
-              <p className="font-mono text-xs font-medium uppercase tracking-wider text-brand">
-                {item.period}
-              </p>
-              <h3 className="mt-1 text-lg font-semibold text-slate-900">{item.title}</h3>
-              <p className="text-sm font-medium text-slate-600">{item.organization}</p>
-              <p className="mt-2 max-w-2xl text-sm leading-relaxed text-slate-600">
-                {item.summary}
-              </p>
-            </li>
-          ))}
-        </ol>
+      <div className="grid grid-cols-1 border-l border-t border-editorial-paper-line dark:border-editorial-line md:grid-cols-3">
+        {site.skills.map((category) => (
+          <div
+            key={category.group}
+            className="border-b border-r border-editorial-paper-line bg-white p-[clamp(1.75rem,3vw,2.5rem)] transition-colors hover:bg-[#eef1f8] dark:border-editorial-line dark:bg-editorial-panel dark:hover:bg-editorial-subtle"
+          >
+            <h3 className="mb-5 font-mono text-[0.8rem] font-semibold uppercase tracking-[0.08em] text-editorial-indigo dark:text-[#a5b4fc]">
+              {category.group}
+            </h3>
+            <ul className="space-y-3">
+              {category.items.map((item) => (
+                <li
+                  key={item}
+                  className="flex items-center gap-2.5 text-[1.12rem] font-medium text-[#11162a] dark:text-[#eef2ff]"
+                >
+                  <span
+                    className="h-px w-1.5 bg-editorial-ocean dark:bg-[#7cc4fa]"
+                    aria-hidden="true"
+                  />
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
       </div>
     </section>
   );

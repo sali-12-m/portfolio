@@ -1,27 +1,34 @@
 export const site = {
-  name: "SM",
-  brand: "SM.",
-  role: "Full-Stack Developer & CS Student",
+  name: "Salim Mohammed",
+  shortName: "SM",
+  brand: "SM._",
+  role: "Software Engineering Student | Full-Stack Developer | AI & Cybersecurity Enthusiast",
   pitch:
-    "I build fast, maintainable web applications with Next.js, databases, and clean responsive interfaces.",
-  bio: "University student focused on full-stack web development, relational and document databases, and practical systems security. I enjoy understanding how software works under the hood—from responsive frontend layouts to validated, rate-limited APIs running on Linux.",
+    "I design and build clean, maintainable web applications while exploring how software systems, data, and security work together under the hood.",
+  bio: "I am a software engineering student focused on full-stack web development, intelligent systems, data science, and practical cybersecurity. My approach starts with clarity: breaking complex problems into small, understandable pieces, choosing straightforward tools, and building reliable interfaces backed by well-structured code.",
   location: "Available remotely",
   email: "salplatform8@gmail.com",
-  linkedin: "",
-  github: "",
+  linkedin: "https://www.linkedin.com/in/salim-mohammed-a4a159377/",
+  github: "https://github.com/sali-12-m",
   cvUrl: "/cv.pdf",
+  focusAreas: [
+    { label: "Software Development", tag: "FULL-STACK" },
+    { label: "Artificial Intelligence", tag: "AI" },
+    { label: "Data Science", tag: "DATA" },
+    { label: "Cybersecurity", tag: "SECURITY" },
+  ],
   skills: [
     {
+      group: "Programming",
+      items: ["Python", "C++"],
+    },
+    {
       group: "Frontend",
-      items: ["Next.js", "React", "JavaScript (ESM)", "HTML5", "CSS3", "Tailwind CSS", "Bootstrap 5"],
+      items: ["HTML", "CSS", "JavaScript"],
     },
     {
-      group: "Backend & Data",
-      items: ["Node.js", "REST APIs", "MongoDB & Mongoose", "Microsoft SQL Server", "Java (JDBC)", "Zod", "Resend"],
-    },
-    {
-      group: "Tools & Workflow",
-      items: ["Kali Linux", "Git & GitHub", "VS Code", "Python", "Upstash Redis", "Vercel"],
+      group: "Other",
+      items: ["Problem Solving"],
     },
   ],
   experience: [
