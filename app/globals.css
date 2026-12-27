@@ -50,12 +50,66 @@
   animation-play-state: paused;
 }
 
+@keyframes orbFloatA {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(60px, 40px, 0) scale(1.08);
+  }
+  100% {
+    transform: translate3d(-20px, 80px, 0) scale(0.96);
+  }
+}
+
+@keyframes orbFloatB {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-70px, 50px, 0) scale(1.06);
+  }
+  100% {
+    transform: translate3d(-30px, -40px, 0) scale(0.95);
+  }
+}
+
+@keyframes orbFloatC {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(55px, -45px, 0) scale(1.08);
+  }
+  100% {
+    transform: translate3d(-40px, -20px, 0) scale(0.97);
+  }
+}
+
+.ambient-orb-a {
+  animation: orbFloatA 22s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.ambient-orb-b {
+  animation: orbFloatB 26s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.ambient-orb-c {
+  animation: orbFloatC 20s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
 
-  .animate-marquee {
+  .animate-marquee,
+  .ambient-orb-a,
+  .ambient-orb-b,
+  .ambient-orb-c {
     animation: none;
   }
 

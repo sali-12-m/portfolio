@@ -6,8 +6,13 @@ import { ArrowUpRight, Check, Copy, Mail, Phone } from "lucide-react";
 import { site } from "@/data/site";
 import ContactForm from "@/components/contact/ContactForm";
 
-export default function ContactSection({ mode = "home" }) {
+export default function ContactSection({ mode = "home", contacts = null }) {
+  const info = contacts || site;
   const [copiedField, setCopiedField] = useState(null);
+
+  const githubHandle = info.github
+    ? `@${info.github.replace(/\/$/, "").split("/").pop()}`
+    : "@github";
 
   async function handleCopy(value, field) {
     try {
@@ -52,7 +57,7 @@ export default function ContactSection({ mode = "home" }) {
                 transition={{ duration: 0.16, ease: [0.16, 1, 0.3, 1] }}
                 className="group flex items-center justify-between gap-2 rounded-xl border border-[#D5DCEB] bg-white p-3.5 transition-colors hover:border-[#2D3562] dark:border-[#1D2742] dark:bg-[#0C1222] dark:hover:border-[#A5B4FC]"
               >
-                <a href={`mailto:${site.email}`} className="flex min-w-0 flex-1 items-center gap-3">
+                <a href={`mailto:${info.email}`} className="flex min-w-0 flex-1 items-center gap-3">
                   <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#ECEEF7] text-[#2D3562] transition-transform duration-200 group-hover:scale-105 dark:bg-[#1E2447] dark:text-[#A5B4FC]">
                     <Mail className="h-4 w-4" aria-hidden="true" />
                   </div>
@@ -62,13 +67,13 @@ export default function ContactSection({ mode = "home" }) {
                       <ArrowUpRight className="h-3 w-3 text-zinc-400 opacity-0 transition-opacity group-hover:opacity-100" aria-hidden="true" />
                     </div>
                     <div className="truncate font-mono text-[11px] text-zinc-500 dark:text-zinc-400">
-                      {site.email}
+                      {info.email}
                     </div>
                   </div>
                 </a>
                 <button
                   type="button"
-                  onClick={() => handleCopy(site.email, "email")}
+                  onClick={() => handleCopy(info.email, "email")}
                   aria-label="Copy email address"
                   className="shrink-0 cursor-pointer rounded-md p-1.5 text-zinc-400 transition-colors hover:bg-zinc-100 hover:text-[#14192B] dark:hover:bg-zinc-800 dark:hover:text-[#EEF2FF]"
                 >
@@ -80,13 +85,13 @@ export default function ContactSection({ mode = "home" }) {
                 </button>
               </motion.div>
 
-              {site.phone && (
+              {info.phone && (
                 <motion.div
                   whileHover={{ y: -2 }}
                   transition={{ duration: 0.16, ease: [0.16, 1, 0.3, 1] }}
                   className="group flex items-center justify-between gap-2 rounded-xl border border-[#D5DCEB] bg-white p-3.5 transition-colors hover:border-[#2D3562] dark:border-[#1D2742] dark:bg-[#0C1222] dark:hover:border-[#A5B4FC]"
                 >
-                  <a href={site.phoneHref} className="flex min-w-0 flex-1 items-center gap-3">
+                  <a href={info.phoneHref || `tel:${info.phone}`} className="flex min-w-0 flex-1 items-center gap-3">
                     <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#E6F0F7] text-[#0D395C] transition-transform duration-200 group-hover:scale-105 dark:bg-[#0E2942] dark:text-[#7CC4FA]">
                       <Phone className="h-4 w-4" aria-hidden="true" />
                     </div>
@@ -96,13 +101,13 @@ export default function ContactSection({ mode = "home" }) {
                         <ArrowUpRight className="h-3 w-3 text-zinc-400 opacity-0 transition-opacity group-hover:opacity-100" aria-hidden="true" />
                       </div>
                       <div className="truncate font-mono text-[11px] tabular-nums text-zinc-500 dark:text-zinc-400">
-                        {site.phone}
+                        {info.phone}
                       </div>
                     </div>
                   </a>
                   <button
                     type="button"
-                    onClick={() => handleCopy(site.phone, "phone")}
+                    onClick={() => handleCopy(info.phone, "phone")}
                     aria-label="Copy phone number"
                     className="shrink-0 cursor-pointer rounded-md p-1.5 text-zinc-400 transition-colors hover:bg-zinc-100 hover:text-[#14192B] dark:hover:bg-zinc-800 dark:hover:text-[#EEF2FF]"
                   >
@@ -117,11 +122,11 @@ export default function ContactSection({ mode = "home" }) {
             </div>
 
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-              {site.whatsappUrl && (
+              {info.whatsappUrl && (
                 <motion.a
                   whileHover={{ y: -2 }}
                   transition={{ duration: 0.16, ease: [0.16, 1, 0.3, 1] }}
-                  href={site.whatsappUrl}
+                  href={info.whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="group flex items-center gap-3 rounded-xl border border-[#D5DCEB] bg-white p-3.5 transition-colors hover:border-[#2D3562] dark:border-[#1D2742] dark:bg-[#0C1222] dark:hover:border-[#A5B4FC]"
@@ -144,17 +149,17 @@ export default function ContactSection({ mode = "home" }) {
                       <ArrowUpRight className="h-3 w-3 text-zinc-400 opacity-0 transition-opacity group-hover:opacity-100" aria-hidden="true" />
                     </div>
                     <div className="truncate font-mono text-[11px] tabular-nums text-zinc-500 dark:text-zinc-400">
-                      {site.whatsappDisplay}
+                      {info.whatsappDisplay}
                     </div>
                   </div>
                 </motion.a>
               )}
 
-              {site.github && (
+              {info.github && (
                 <motion.a
                   whileHover={{ y: -2 }}
                   transition={{ duration: 0.16, ease: [0.16, 1, 0.3, 1] }}
-                  href={site.github}
+                  href={info.github}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="group flex items-center gap-3 rounded-xl border border-[#D5DCEB] bg-white p-3.5 transition-colors hover:border-[#2D3562] dark:border-[#1D2742] dark:bg-[#0C1222] dark:hover:border-[#A5B4FC]"
@@ -170,17 +175,17 @@ export default function ContactSection({ mode = "home" }) {
                       <ArrowUpRight className="h-3 w-3 text-zinc-400 opacity-0 transition-opacity group-hover:opacity-100" aria-hidden="true" />
                     </div>
                     <div className="truncate font-mono text-[11px] text-zinc-500 dark:text-zinc-400">
-                      @sali-12-m
+                      {githubHandle}
                     </div>
                   </div>
                 </motion.a>
               )}
 
-              {site.linkedin && (
+              {info.linkedin && (
                 <motion.a
                   whileHover={{ y: -2 }}
                   transition={{ duration: 0.16, ease: [0.16, 1, 0.3, 1] }}
-                  href={site.linkedin}
+                  href={info.linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="group flex items-center gap-3 rounded-xl border border-[#D5DCEB] bg-white p-3.5 transition-colors hover:border-[#2D3562] dark:border-[#1D2742] dark:bg-[#0C1222] dark:hover:border-[#A5B4FC]"
@@ -199,7 +204,7 @@ export default function ContactSection({ mode = "home" }) {
                       <ArrowUpRight className="h-3 w-3 text-zinc-400 opacity-0 transition-opacity group-hover:opacity-100" aria-hidden="true" />
                     </div>
                     <div className="truncate font-mono text-[11px] text-zinc-500 dark:text-zinc-400">
-                      Salim Mohammed
+                      {site.name}
                     </div>
                   </div>
                 </motion.a>

@@ -5,8 +5,10 @@ import {
   Plus_Jakarta_Sans,
 } from "next/font/google";
 import "./globals.css";
+import AmbientBackground from "@/components/layout/AmbientBackground";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
+import { getContactInfo } from "@/lib/contact-info";
 import { site } from "@/data/site";
 
 const bricolage = Bricolage_Grotesque({
@@ -57,7 +59,9 @@ export const metadata = {
   },
 };
 
-export default function RootLayout({ children }) {
+export default async function RootLayout({ children }) {
+  const contacts = await getContactInfo();
+
   return (
     <html
       lang="en"
@@ -67,7 +71,8 @@ export default function RootLayout({ children }) {
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
-      <body className="flex min-h-screen flex-col bg-[#F4F6FB] font-sans text-[#14192B] antialiased transition-colors duration-300 selection:bg-[#2D3562] selection:text-white dark:bg-[#050811] dark:text-[#EEF2FF] dark:selection:bg-[#572153] dark:selection:text-white">
+      <body className="relative flex min-h-screen flex-col bg-[#F4F6FB] font-sans text-[#14192B] antialiased transition-colors duration-300 selection:bg-[#2D3562] selection:text-white dark:bg-[#050811] dark:text-[#EEF2FF] dark:selection:bg-[#572153] dark:selection:text-white">
+        <AmbientBackground />
         <a
           href="#main-content"
           className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-[#2D3562] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
@@ -78,7 +83,7 @@ export default function RootLayout({ children }) {
         <main id="main-content" className="flex-1">
           {children}
         </main>
-        <Footer />
+        <Footer contacts={contacts} />
       </body>
     </html>
   );

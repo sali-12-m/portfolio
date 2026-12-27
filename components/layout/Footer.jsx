@@ -2,7 +2,9 @@ import Link from "next/link";
 import { site } from "@/data/site";
 import ThemeToggle from "./ThemeToggle";
 
-export default function Footer() {
+export default function Footer({ contacts = null }) {
+  const info = contacts || site;
+
   return (
     <footer className="border-t border-[#D5DCEB] bg-[#F4F6FB] transition-colors duration-300 dark:border-[#1D2742] dark:bg-[#050811]">
       <div className="mx-auto flex max-w-[1200px] flex-col justify-between gap-8 px-5 py-12 sm:px-8 md:flex-row md:items-center">
@@ -14,7 +16,7 @@ export default function Footer() {
             {site.name}
           </Link>
           <p className="mt-1.5 text-sm text-zinc-600 dark:text-zinc-400">
-            {site.role} &middot; {site.location}
+            {site.role} &middot; {info.location || site.location}
           </p>
         </div>
 
@@ -49,9 +51,9 @@ export default function Footer() {
           &copy; {new Date().getFullYear()} {site.name}. Built with Next.js &amp; Tailwind CSS.
         </span>
         <div className="flex flex-wrap items-center gap-x-5 gap-y-2.5">
-          {site.linkedin && (
+          {info.linkedin && (
             <a
-              href={site.linkedin}
+              href={info.linkedin}
               target="_blank"
               rel="noopener noreferrer"
               className="text-zinc-600 transition-colors hover:text-[#0B0D12] dark:text-zinc-400 dark:hover:text-[#F4F5F7]"
@@ -59,9 +61,9 @@ export default function Footer() {
               LinkedIn
             </a>
           )}
-          {site.github && (
+          {info.github && (
             <a
-              href={site.github}
+              href={info.github}
               target="_blank"
               rel="noopener noreferrer"
               className="text-zinc-600 transition-colors hover:text-[#0B0D12] dark:text-zinc-400 dark:hover:text-[#F4F5F7]"
@@ -69,23 +71,25 @@ export default function Footer() {
               GitHub
             </a>
           )}
-          <a
-            href={`mailto:${site.email}`}
-            className="text-zinc-600 transition-colors hover:text-[#0B0D12] dark:text-zinc-400 dark:hover:text-[#F4F5F7]"
-          >
-            Email
-          </a>
-          {site.phone && (
+          {info.email && (
             <a
-              href={site.phoneHref}
+              href={`mailto:${info.email}`}
               className="text-zinc-600 transition-colors hover:text-[#0B0D12] dark:text-zinc-400 dark:hover:text-[#F4F5F7]"
             >
-              Phone ({site.phone})
+              Email
             </a>
           )}
-          {site.whatsappUrl && (
+          {info.phone && (
             <a
-              href={site.whatsappUrl}
+              href={info.phoneHref || `tel:${info.phone}`}
+              className="text-zinc-600 transition-colors hover:text-[#0B0D12] dark:text-zinc-400 dark:hover:text-[#F4F5F7]"
+            >
+              Phone ({info.phone})
+            </a>
+          )}
+          {info.whatsappUrl && (
+            <a
+              href={info.whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="text-zinc-600 transition-colors hover:text-[#0B0D12] dark:text-zinc-400 dark:hover:text-[#F4F5F7]"
