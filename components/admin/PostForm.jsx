@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { Eye, Loader2, PenLine } from "lucide-react";
+import { Eye, Loader2, PenLine, Upload } from "lucide-react";
 import ReactMarkdown from "react-markdown";
 
 function slugify(value) {
@@ -21,6 +21,8 @@ export default function PostForm({ initialPost = null }) {
     title: initialPost?.title || "",
     slug: initialPost?.slug || "",
     excerpt: initialPost?.excerpt || "",
+    coverImage: initialPost?.coverImage || "",
+    coverAlt: initialPost?.coverAlt || "",
     tagsText: (initialPost?.tags || []).join(", "),
     content: initialPost?.content || "",
     published: Boolean(initialPost?.published ?? true),
@@ -28,6 +30,7 @@ export default function PostForm({ initialPost = null }) {
 
   const [slugEdited, setSlugEdited] = useState(Boolean(initialPost));
   const [preview, setPreview] = useState(false);
+  const [uploading, setUploading] = useState(false);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
 
@@ -40,6 +43,37 @@ export default function PostForm({ initialPost = null }) {
       return next;
     });
     if (error) setError("");
+  }
+
+  async function handleFileUpload(event) {
+    const file = event.target.files?.[0];
+    if (!file) return;
+
+    setUploading(true);
+    setError("");
+
+    try {
+      const payload = new FormData();
+      payload.append("file", file);
+
+      const response = await fetch("/api/upload", {
+        method: "POST",
+        body: payload,
+      });
+
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok) {
+        setError(data.error || "Cover image upload failed.");
+        return;
+      }
+
+      setForm((prev) => ({ ...prev, coverImage: data.url }));
+    } catch {
+      setError("Network error while uploading cover image.");
+    } finally {
+      setUploading(false);
+      event.target.value = "";
+    }
   }
 
   async function handleSubmit(event) {
@@ -56,6 +90,8 @@ export default function PostForm({ initialPost = null }) {
       title: form.title.trim(),
       slug: form.slug.trim().toLowerCase(),
       excerpt: form.excerpt.trim(),
+      coverImage: form.coverImage.trim(),
+      coverAlt: form.coverAlt.trim(),
       content: form.content.trim(),
       tags,
       published: form.published,
@@ -142,23 +178,76 @@ export default function PostForm({ initialPost = null }) {
           maxLength={320}
           value={form.excerpt}
           onChange={(e) => updateField("excerpt", e.target.value)}
-          placeholder="One-line summary shown on the /blog index page."
+          placeholder="One-line summary shown on the blog card."
           className={inputClass}
         />
       </div>
 
-      <div>
-        <label htmlFor="tagsText" className="block text-sm font-medium text-slate-900 dark:text-slate-100">
-          Tags (comma-separated)
-        </label>
-        <input
-          id="tagsText"
-          type="text"
-          value={form.tagsText}
-          onChange={(e) => updateField("tagsText", e.target.value)}
-          placeholder="Next.js, Security, MongoDB"
-          className={inputClass}
-        />
+      <div className="grid gap-5 sm:grid-cols-2">
+        <div>
+          <label htmlFor="coverImage" className="block text-sm font-medium text-slate-900 dark:text-slate-100">
+            Cover image (optional)
+          </label>
+          <div className="mt-1.5 flex gap-2">
+            <input
+              id="coverImage"
+              type="text"
+              value={form.coverImage}
+              onChange={(e) => updateField("coverImage", e.target.value)}
+              placeholder="/api/media/... or https://..."
+              className="block w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-sm text-slate-900 focus:border-brand dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
+            />
+            <label className="inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-medium text-slate-700 transition-colors hover:border-brand hover:text-brand dark:border-slate-700 dark:bg-slate-950 dark:text-slate-200">
+              {uploading ? (
+                <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+              ) : (
+                <Upload className="h-4 w-4" aria-hidden="true" />
+              )}
+              <span>{uploading ? "..." : "Upload"}</span>
+              <input
+                type="file"
+                accept="image/jpeg,image/png,image/webp,image/avif"
+                onChange={handleFileUpload}
+                disabled={uploading}
+                className="sr-only"
+              />
+            </label>
+          </div>
+          {form.coverImage && (
+            <div className="mt-3 overflow-hidden rounded-lg border border-slate-200 bg-slate-50 dark:border-slate-700 dark:bg-slate-950">
+              <img
+                src={form.coverImage}
+                alt={form.coverAlt || "Blog cover preview"}
+                className="h-36 w-full object-cover"
+              />
+            </div>
+          )}
+        </div>
+
+        <div>
+          <label htmlFor="tagsText" className="block text-sm font-medium text-slate-900 dark:text-slate-100">
+            Tags (comma-separated)
+          </label>
+          <input
+            id="tagsText"
+            type="text"
+            value={form.tagsText}
+            onChange={(e) => updateField("tagsText", e.target.value)}
+            placeholder="Next.js, Security, MongoDB"
+            className={inputClass}
+          />
+          <label htmlFor="coverAlt" className="mt-4 block text-sm font-medium text-slate-900 dark:text-slate-100">
+            Cover image alt text
+          </label>
+          <input
+            id="coverAlt"
+            type="text"
+            value={form.coverAlt}
+            onChange={(e) => updateField("coverAlt", e.target.value)}
+            placeholder="Diagram of the article architecture"
+            className={inputClass}
+          />
+        </div>
       </div>
 
       <div>
@@ -234,7 +323,7 @@ export default function PostForm({ initialPost = null }) {
       <div className="flex items-center gap-3">
         <button
           type="submit"
-          disabled={saving}
+          disabled={saving || uploading}
           className="inline-flex items-center gap-2 rounded-lg bg-brand px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-brand-hover disabled:opacity-60"
         >
           {saving && <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />}

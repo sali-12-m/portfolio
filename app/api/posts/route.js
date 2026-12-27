@@ -42,6 +42,7 @@ export async function POST(request) {
       publishedAt: parsed.data.published ? new Date() : null,
     });
 
+    revalidatePath("/");
     revalidatePath("/blog");
     revalidatePath(`/blog/${created.slug}`);
     revalidatePath("/sitemap.xml");

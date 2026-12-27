@@ -53,6 +53,7 @@ export async function PUT(request, { params }) {
       { new: true, runValidators: true }
     ).lean();
 
+    revalidatePath("/");
     revalidatePath("/blog");
     revalidatePath(`/blog/${existing.slug}`);
     revalidatePath(`/blog/${updated.slug}`);
@@ -87,6 +88,7 @@ export async function DELETE(_request, { params }) {
       return NextResponse.json({ error: "Post not found." }, { status: 404 });
     }
 
+    revalidatePath("/");
     revalidatePath("/blog");
     revalidatePath(`/blog/${deleted.slug}`);
     revalidatePath("/sitemap.xml");

@@ -2,9 +2,11 @@ import Hero from "@/components/home/Hero";
 import About from "@/components/home/About";
 import ToolsLearned from "@/components/home/ToolsLearned";
 import Experience from "@/components/home/Experience";
+import BlogShowcase from "@/components/blog/BlogShowcase";
 import ContactSection from "@/components/home/ContactSection";
 import ProjectShowcase from "@/components/projects/ProjectShowcase";
 import { connectDB } from "@/lib/mongodb";
+import { getPublishedPosts } from "@/lib/posts";
 import { getAllProjects } from "@/lib/projects";
 import { ProfilePhoto } from "@/models/ProfilePhoto";
 import { site } from "@/data/site";
@@ -31,7 +33,11 @@ async function getAvatarUrl() {
 }
 
 export default async function HomePage() {
-  const [projects, avatarUrl] = await Promise.all([getAllProjects(), getAvatarUrl()]);
+  const [projects, posts, avatarUrl] = await Promise.all([
+    getAllProjects(),
+    getPublishedPosts(),
+    getAvatarUrl(),
+  ]);
 
   return (
     <>
@@ -40,6 +46,7 @@ export default async function HomePage() {
       <ToolsLearned />
       <ProjectShowcase projects={projects} />
       <Experience />
+      <BlogShowcase posts={posts} />
       <ContactSection mode="home" />
     </>
   );
