@@ -4,7 +4,9 @@ import ToolsLearned from "@/components/home/ToolsLearned";
 import Experience from "@/components/home/Experience";
 import ContactSection from "@/components/home/ContactSection";
 import ProjectShowcase from "@/components/projects/ProjectShowcase";
+import { connectDB } from "@/lib/mongodb";
 import { getAllProjects } from "@/lib/projects";
+import { ProfilePhoto } from "@/models/ProfilePhoto";
 import { site } from "@/data/site";
 
 export const revalidate = 60;
@@ -14,12 +16,26 @@ export const metadata = {
   description: site.pitch,
 };
 
+async function getAvatarUrl() {
+  try {
+    await connectDB();
+    const doc = await ProfilePhoto.findOne({ key: "owner_avatar" })
+      .select("updatedAt")
+      .lean();
+    if (!doc) return null;
+    const version = doc.updatedAt ? new Date(doc.updatedAt).getTime() : 1;
+    return `/api/avatar?v=${version}`;
+  } catch {
+    return null;
+  }
+}
+
 export default async function HomePage() {
-  const projects = await getAllProjects();
+  const [projects, avatarUrl] = await Promise.all([getAllProjects(), getAvatarUrl()]);
 
   return (
     <>
-      <Hero />
+      <Hero avatarUrl={avatarUrl} />
       <About />
       <ToolsLearned />
       <ProjectShowcase projects={projects} />

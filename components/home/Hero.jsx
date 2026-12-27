@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { motion } from "motion/react";
 import { ArrowDownRight, ArrowUpRight, Layers, ShieldCheck } from "lucide-react";
@@ -51,9 +51,14 @@ const HERO_METRICS = [
   { value: "Next.js 16", label: "App Router & MongoDB stack" },
 ];
 
-export default function Hero() {
+export default function Hero({ avatarUrl = null }) {
   const [activeTab, setActiveTab] = useState("interface");
+  const [photoFailed, setPhotoFailed] = useState(false);
   const current = HERO_TABS[activeTab];
+
+  useEffect(() => {
+    setPhotoFailed(false);
+  }, [avatarUrl]);
 
   return (
     <section id="home" className="relative overflow-x-clip">
@@ -87,11 +92,20 @@ export default function Hero() {
                 className="mb-8 flex flex-col gap-6 sm:flex-row sm:items-center sm:gap-7"
               >
                 <div className="relative h-36 w-36 shrink-0 overflow-hidden rounded-full border border-[#D5DCEB] bg-white ring-1 ring-[#2D3562]/25 ring-offset-4 ring-offset-[#F4F6FB] dark:border-[#1D2742] dark:bg-[#0C1222] dark:ring-[#A5B4FC]/25 dark:ring-offset-[#050811] sm:h-48 sm:w-48 md:h-52 md:w-52">
-                  <div className="bg-subtle-grid flex h-full w-full select-none flex-col items-center justify-center text-center">
-                    <span className="font-display text-4xl font-bold tracking-tight text-[#2D3562] dark:text-[#EEF2FF] sm:text-5xl md:text-6xl">
-                      {site.shortName}
-                    </span>
-                  </div>
+                  {avatarUrl && !photoFailed ? (
+                    <img
+                      src={avatarUrl}
+                      alt={`Portrait of ${site.name}`}
+                      onError={() => setPhotoFailed(true)}
+                      className="h-full w-full object-cover object-top"
+                    />
+                  ) : (
+                    <div className="bg-subtle-grid flex h-full w-full select-none flex-col items-center justify-center text-center">
+                      <span className="font-display text-4xl font-bold tracking-tight text-[#2D3562] dark:text-[#EEF2FF] sm:text-5xl md:text-6xl">
+                        {site.shortName}
+                      </span>
+                    </div>
+                  )}
                 </div>
 
                 <div className="min-w-0">
