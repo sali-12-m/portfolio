@@ -1,21 +1,64 @@
 export const site = {
   name: "Salim Mohammed",
   shortName: "SM",
-  brand: "SM._",
-  role: "Software Engineering Student | Full-Stack Developer | AI & Cybersecurity Enthusiast",
+  brand: "Salim Mohammed",
+  role: "Software Engineering Student · Full-Stack Developer · CSEC ASTU Cybersecurity Member",
   pitch:
-    "I design and build clean, maintainable web applications while exploring how software systems, data, and security work together under the hood.",
-  bio: "I am a software engineering student focused on full-stack web development, intelligent systems, data science, and practical cybersecurity. My approach starts with clarity: breaking complex problems into small, understandable pieces, choosing straightforward tools, and building reliable interfaces backed by well-structured code.",
+    "I design and build fast, maintainable web applications with Next.js, databases, and clean responsive interfaces while exploring AI and systems security.",
+  bioParagraphs: [
+    "I am a Software Engineering student and CSEC ASTU Cybersecurity Member focused on full-stack web development, relational and document databases, and practical systems security.",
+    "My approach starts with clarity: breaking complex problems into understandable modules, choosing straightforward tools, and shipping reliable interfaces backed by validated, well-structured APIs.",
+  ],
+  bio: "University student and CSEC ASTU Cybersecurity Member focused on full-stack web development, relational and document databases, and practical systems security. I enjoy understanding how software works under the hood—from responsive frontend layouts to validated, rate-limited APIs running on Linux.",
   location: "Available remotely",
   email: "salplatform8@gmail.com",
+  phone: "0990246504",
+  phoneHref: "tel:0990246504",
+  whatsappDisplay: "0974185463",
+  whatsappUrl: "https://wa.me/251974185463",
   linkedin: "https://www.linkedin.com/in/salim-mohammed-a4a159377/",
   github: "https://github.com/sali-12-m",
   cvUrl: "/cv.pdf",
-  focusAreas: [
-    { label: "Software Development", tag: "FULL-STACK" },
-    { label: "Artificial Intelligence", tag: "AI" },
-    { label: "Data Science", tag: "DATA" },
-    { label: "Cybersecurity", tag: "SECURITY" },
+  marqueeItems: [
+    "Next.js 16",
+    "React",
+    "JavaScript",
+    "Python",
+    "C++",
+    "Tailwind CSS",
+    "Bootstrap 5",
+    "MongoDB & Mongoose",
+    "Microsoft SQL Server",
+    "Upstash Redis",
+    "Zod",
+    "Kali Linux",
+    "CSEC ASTU Cybersecurity",
+  ],
+  skillGroups: [
+    {
+      index: "01",
+      category: "Programming & Core",
+      description: "Algorithmic problem solving, data structures, and object-oriented foundations.",
+      tools: ["Python", "C++", "JavaScript (ESM)", "Java (JDBC)", "Problem Solving"],
+    },
+    {
+      index: "02",
+      category: "Frontend Development",
+      description: "Responsive, accessible interfaces built with modern component architectures.",
+      tools: ["Next.js 16", "React", "HTML5", "CSS3", "Tailwind CSS", "Bootstrap 5"],
+    },
+    {
+      index: "03",
+      category: "Backend & Databases",
+      description: "Validated REST APIs, transactional delivery, and relational/document persistence.",
+      tools: ["Node.js", "REST APIs", "MongoDB & Mongoose", "Microsoft SQL Server", "Zod", "Upstash Redis", "Resend"],
+    },
+    {
+      index: "04",
+      category: "Tools & Security Practice",
+      description: "Terminal-first workflows, version control, and defensive Linux security practice.",
+      tools: ["Kali Linux", "Git & GitHub", "VS Code", "Vercel", "CTF Practice"],
+    },
   ],
   skills: [
     {
@@ -33,25 +76,46 @@ export const site = {
   ],
   experience: [
     {
+      id: "exp-1",
+      type: "Work",
       period: "Current",
       title: "Independent Web & Systems Development",
       organization: "Self-directed projects",
+      location: "Remote",
       summary:
         "Building full-stack Next.js applications, refactoring custom HTML/CSS interfaces into responsive frameworks, and solving algorithmic challenges in Python.",
+      highlights: [
+        "Engineered an SRS-driven Next.js 16 portfolio with a Zod-validated, Upstash Redis rate-limited contact pipeline and MongoDB CMS.",
+        "Refactored legacy custom CSS layouts into responsive Bootstrap 5 grids with functional mobile navigation.",
+      ],
     },
     {
+      id: "exp-2",
+      type: "Education",
       period: "University",
       title: "Computer Science / Software Engineering Coursework",
       organization: "Undergraduate Studies",
+      location: "Academic",
       summary:
-        "Coursework spanning database systems (MSSQL, Java JDBC), web engineering, algorithms, and structured technical documentation.",
+        "Coursework spanning database systems (Microsoft SQL Server, Java JDBC), web engineering, algorithms, and structured technical documentation.",
+      highlights: [
+        "Designed normalized 3NF relational schemas and parameterized JDBC data-access layers.",
+        "Studied data structures, algorithms, and software requirements specification (SRS).",
+      ],
     },
     {
+      id: "exp-3",
+      type: "Work",
       period: "Ongoing",
-      title: "Capture The Flag (CTF) & Linux Environments",
-      organization: "Security Practice",
+      title: "CSEC ASTU Cybersecurity Member & CTF Practice",
+      organization: "CSEC ASTU",
+      location: "Kali Linux",
       summary:
-        "Practicing OSINT and file-analysis challenges in Kali Linux alongside custom desktop and terminal-driven development workflows.",
+        "Active CSEC ASTU Cybersecurity Member practicing OSINT, file-analysis challenges, and defensive web security patterns in Kali Linux alongside terminal-driven development workflows.",
+      highlights: [
+        "Collaborating on cybersecurity challenges, packet inspection, and port auditing.",
+        "Applying defensive security principles such as strict input validation and rate limiting to web APIs.",
+      ],
     },
   ],
 };

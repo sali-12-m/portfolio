@@ -1,62 +1,77 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
 import { motion } from "motion/react";
+import { ArrowUpRight } from "lucide-react";
 import ProjectCover from "./ProjectCover";
 
-export default function ProjectCard({ project, index = 0, preload = false }) {
-  const num = String(index + 1).padStart(2, "0");
+const settle = [0.16, 1, 0.3, 1];
 
+export default function ProjectCard({
+  project,
+  index = 0,
+  preload = false,
+  className = "",
+  tallCover = false,
+}) {
   return (
     <motion.article
+      layout
       initial={{ opacity: 0.9, y: 18 }}
       whileInView={{ opacity: 1, y: 0 }}
+      exit={{ opacity: 0, scale: 0.97 }}
       viewport={{ once: true, amount: "some" }}
-      transition={{ duration: 0.45, delay: index * 0.08, ease: [0.22, 1, 0.36, 1] }}
-      whileHover={{ y: -4 }}
-      className="cyber-corners group flex h-full flex-col overflow-hidden rounded-lg border border-[#d5dceb] bg-white transition-colors duration-200 hover:border-[#2d3562]/60 dark:border-[#1d2742] dark:bg-[#0c1222] dark:hover:border-[#a5b4fc]/50"
+      transition={{ duration: 0.38, delay: index * 0.04, ease: settle }}
+      className={`group flex flex-col overflow-hidden rounded-2xl border border-[#D5DCEB] bg-white transition-[transform,border-color] duration-200 hover:-translate-y-1 hover:border-[#2D3562] dark:border-[#1D2742] dark:bg-[#0C1222] dark:hover:border-[#A5B4FC] ${className}`}
     >
       <Link
         href={`/projects/${project.slug}`}
         className="flex h-full flex-col focus-visible:outline-offset-[-2px]"
       >
-        <div className="relative overflow-hidden">
-          <span
-            className="absolute left-3 top-3 z-10 rounded-sm bg-[#050811]/65 px-2 py-0.5 font-mono text-[11px] font-semibold tracking-wider text-[#eef2ff] backdrop-blur-sm"
-            aria-hidden="true"
-          >
-            {num}
-          </span>
-          <div className="transition-transform duration-500 ease-out group-hover:scale-105">
-            <ProjectCover
-              src={project.coverImage}
-              alt={project.coverAlt}
-              title={project.title}
-              category={project.category}
-              accent={project.accent}
-              preload={preload}
-            />
-          </div>
+        <div
+          className={`overflow-hidden border-b border-zinc-200 bg-zinc-100 dark:border-zinc-800 dark:bg-zinc-900 ${
+            tallCover ? "h-[270px] sm:h-[300px]" : "h-[250px] sm:h-[280px]"
+          }`}
+        >
+          <ProjectCover
+            src={project.coverImage}
+            alt={project.coverAlt}
+            title={project.title}
+            category={project.category}
+            slug={project.slug}
+            accent={project.accent}
+            preload={preload}
+            className="h-full w-full"
+          />
         </div>
 
-        <div className="flex flex-1 flex-col p-5 sm:p-6">
-          <h3 className="text-[18px] font-bold tracking-tight text-[#14192b] transition-colors group-hover:text-[#2d3562] dark:text-[#eef2ff] dark:group-hover:text-[#a5b4fc]">
-            {project.title}
-          </h3>
+        <div className="flex flex-1 flex-col justify-between gap-4 p-6">
+          <div>
+            <div className="mb-2 flex items-center gap-2 text-xs text-zinc-500 dark:text-zinc-400">
+              <span>{project.category}</span>
+              <span aria-hidden="true">&middot;</span>
+              <span className="font-mono tabular-nums">
+                {String(index + 1).padStart(2, "0")}
+              </span>
+            </div>
 
-          <p className="mt-2 flex-1 text-[14px] leading-relaxed text-[#4a5470] dark:text-[#96a3c2]">
-            {project.summary}
-          </p>
-
-          <div className="mt-5 flex items-center justify-end">
-            <span className="inline-flex items-center gap-1 font-mono text-[12px] font-medium text-[#2d3562] transition-colors group-hover:text-[#0d395c] dark:text-[#a5b4fc] dark:group-hover:text-[#7cc4fa]">
-              View Project
+            <div className="flex items-start justify-between gap-4">
+              <h3 className="font-display text-xl font-bold tracking-tight text-[#14192B] transition-colors group-hover:text-[#2D3562] dark:text-[#EEF2FF] dark:group-hover:text-[#A5B4FC] sm:text-2xl">
+                {project.title}
+              </h3>
               <ArrowUpRight
-                className="h-3.5 w-3.5 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                className="h-5 w-5 shrink-0 text-zinc-400 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#572153] dark:group-hover:text-[#E0A3D8]"
                 aria-hidden="true"
               />
-            </span>
+            </div>
+
+            <p className="mt-2 max-w-[54ch] text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
+              {project.summary}
+            </p>
+          </div>
+
+          <div className="truncate border-t border-zinc-100 pt-4 text-xs text-zinc-500 dark:border-zinc-800/80 dark:text-zinc-400">
+            {project.techStack.join(" · ")}
           </div>
         </div>
       </Link>

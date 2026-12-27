@@ -1,68 +1,92 @@
+"use client";
+
+import { motion } from "motion/react";
 import { Download } from "lucide-react";
 import { site } from "@/data/site";
+
+const settle = [0.16, 1, 0.3, 1];
 
 export default function About() {
   return (
     <section
       id="about"
-      className="mx-auto max-w-[1120px] border-t border-[#d5dceb] px-6 py-16 dark:border-[#1d2742]"
+      className="mx-auto max-w-[1200px] border-b border-zinc-200 px-5 py-20 dark:border-zinc-800 sm:px-8 sm:py-24"
       aria-labelledby="about-heading"
     >
-      <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12">
-        <div className="flex flex-col items-start gap-5 lg:col-span-5">
-          <div className="flex flex-col gap-2">
-            <span className="font-mono text-[12px] uppercase tracking-[0.06em] text-[#0d395c] dark:text-[#7cc4fa]">
-              01 // SYSTEM_MODULES
-            </span>
-            <h2
-              id="about-heading"
-              className="text-[32px] font-bold leading-[1.2] tracking-[-0.02em] text-[#14192b] dark:text-[#eef2ff]"
-            >
-              About &amp; Capabilities
-            </h2>
-            <p className="mt-1 text-[15px] leading-[1.65] text-[#4a5470] dark:text-[#96a3c2]">
-              {site.bio}
-            </p>
+      <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
+        <motion.div
+          initial={{ opacity: 0.9, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: "some" }}
+          transition={{ duration: 0.5, ease: settle }}
+          className="lg:col-span-5"
+        >
+          <p className="mb-3 text-xs font-medium text-[#0D395C] dark:text-[#7CC4FA]">
+            About
+          </p>
+          <h2
+            id="about-heading"
+            className="font-display text-3xl font-bold leading-[1.1] tracking-tight text-[#14192B] dark:text-[#EEF2FF] sm:text-4xl"
+          >
+            Craft meets systems engineering.
+          </h2>
+          <div className="mt-6 space-y-4 text-[15px] leading-[1.68] text-zinc-600 dark:text-zinc-400">
+            {site.bioParagraphs.map((paragraph) => (
+              <p key={paragraph}>{paragraph}</p>
+            ))}
           </div>
 
-          {site.cvUrl && (
+          <div className="mt-8 flex flex-wrap items-center gap-6 border-t border-zinc-200 pt-6 dark:border-zinc-800">
             <a
               href="/api/cv"
-              className="inline-flex items-center gap-2 rounded border border-[#d5dceb] bg-white px-4 py-2.5 font-mono text-[12px] font-medium uppercase tracking-[0.06em] text-[#14192b] transition-colors hover:border-[#0d395c] hover:text-[#0d395c] dark:border-[#1d2742] dark:bg-[#0c1222] dark:text-[#eef2ff] dark:hover:border-[#7cc4fa] dark:hover:text-[#7cc4fa]"
+              className="inline-flex items-center gap-2 whitespace-nowrap rounded-lg bg-[#2D3562] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#572153] dark:hover:bg-[#36407A]"
             >
               <Download className="h-4 w-4" aria-hidden="true" />
-              DOWNLOAD_CV.PDF
+              <span>Download CV</span>
             </a>
-          )}
-        </div>
+            <span className="text-xs text-zinc-500 dark:text-zinc-400">
+              {site.location}
+            </span>
+          </div>
+        </motion.div>
 
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:col-span-7">
-          {site.skills.map((category, index) => (
-            <div
-              key={category.group}
-              className={`cyber-corners rounded-[6px] border border-[#d5dceb] bg-white p-5 dark:border-[#1d2742] dark:bg-[#0c1222] ${
-                index === 0 ? "sm:col-span-2" : ""
-              }`}
+        <div className="divide-y divide-zinc-200 border-t border-zinc-200 dark:divide-zinc-800 dark:border-zinc-800 lg:col-span-7 lg:border-t-0">
+          {site.skillGroups.map((group, index) => (
+            <motion.div
+              key={group.category}
+              initial={{ opacity: 0.9, y: 14 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: "some" }}
+              transition={{ duration: 0.45, delay: index * 0.06, ease: settle }}
+              className="grid grid-cols-1 items-baseline gap-3 py-6 first:pt-6 last:pb-0 sm:grid-cols-12 sm:gap-6 lg:first:pt-0"
             >
-              <div className="flex items-center justify-between gap-2 border-b border-[#d5dceb] pb-2.5 font-mono text-[12px] uppercase tracking-[0.06em] dark:border-[#1d2742]">
-                <span className="text-[#0d395c] dark:text-[#7cc4fa]">
-                  [{String(index + 1).padStart(2, "0")}] {category.group.toUpperCase()}
-                </span>
-                <span className="tabular-nums text-[#4a5470] dark:text-[#96a3c2]">
-                  {String(category.items.length).padStart(2, "0")}
-                </span>
+              <div className="sm:col-span-5">
+                <h3 className="font-display text-lg font-semibold text-[#0B0D12] dark:text-[#F4F5F7]">
+                  <span className="mr-2.5 font-mono text-xs tabular-nums text-zinc-400 dark:text-zinc-500">
+                    {group.index}.
+                  </span>
+                  {group.category}
+                </h3>
+                <p className="mt-1 text-xs leading-relaxed text-zinc-500 dark:text-zinc-400">
+                  {group.description}
+                </p>
               </div>
-              <ul className="mt-4 flex flex-wrap gap-2">
-                {category.items.map((item) => (
-                  <li
-                    key={item}
-                    className="rounded-sm border border-[#d5dceb] bg-[#f4f6fb] px-2.5 py-1 font-mono text-[11px] font-medium uppercase tracking-[0.05em] text-[#14192b] dark:border-[#1d2742] dark:bg-[#050811] dark:text-[#eef2ff]"
-                  >
-                    {item}
-                  </li>
+              <div className="text-sm leading-relaxed text-zinc-700 dark:text-zinc-300 sm:col-span-7">
+                {group.tools.map((tool, i) => (
+                  <span key={tool}>
+                    {tool}
+                    {i < group.tools.length - 1 && (
+                      <span
+                        aria-hidden="true"
+                        className="mx-2 text-zinc-300 dark:text-zinc-700"
+                      >
+                        &middot;
+                      </span>
+                    )}
+                  </span>
                 ))}
-              </ul>
-            </div>
+              </div>
+            </motion.div>
           ))}
         </div>
       </div>

@@ -253,6 +253,15 @@ export default function ProjectForm({ initialProject = null }) {
               />
             </label>
           </div>
+          {form.coverImage && (
+            <div className="mt-3 overflow-hidden rounded-lg border border-slate-200 bg-slate-50 dark:border-slate-700 dark:bg-slate-950">
+              <img
+                src={form.coverImage}
+                alt={form.coverAlt || "Cover preview"}
+                className="h-36 w-full object-cover"
+              />
+            </div>
+          )}
         </div>
 
         <div>

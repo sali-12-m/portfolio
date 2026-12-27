@@ -156,7 +156,10 @@ export default function MessageList({ initialMessages }) {
             </div>
           </div>
 
-          <p className="mt-4 whitespace-pre-wrap text-sm leading-relaxed text-slate-700 dark:text-slate-300">
+          <p className="mt-4 text-sm font-semibold text-slate-900 dark:text-slate-100">
+            {msg.subject || "Portfolio inquiry"}
+          </p>
+          <p className="mt-1.5 whitespace-pre-wrap text-sm leading-relaxed text-slate-700 dark:text-slate-300">
             {msg.message}
           </p>
         </article>

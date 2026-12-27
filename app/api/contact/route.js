@@ -50,7 +50,7 @@ export async function POST(request) {
     return NextResponse.json({ error: firstIssue }, { status: 400 });
   }
 
-  const { name, email, message, website } = parsed.data;
+  const { name, email, subject, message, website } = parsed.data;
 
   if (website && website.length > 0) {
     return NextResponse.json({ ok: true });
@@ -58,10 +58,10 @@ export async function POST(request) {
 
   try {
     await connectDB();
-    await Message.create({ name, email, message });
-    await sendContactEmail({ name, email, message });
+    const created = await Message.create({ name, email, subject, message });
+    await sendContactEmail({ name, email, subject, message });
 
-    return NextResponse.json({ ok: true }, { status: 201 });
+    return NextResponse.json({ ok: true, id: String(created._id) }, { status: 201 });
   } catch (error) {
     console.error("Contact submission failed:", error);
     return NextResponse.json(

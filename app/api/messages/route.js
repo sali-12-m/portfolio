@@ -14,6 +14,7 @@ export async function GET() {
       id: String(doc._id),
       name: doc.name,
       email: doc.email,
+      subject: doc.subject || "Portfolio inquiry",
       message: doc.message,
       read: Boolean(doc.read),
       createdAt: doc.createdAt ? new Date(doc.createdAt).toISOString() : null,

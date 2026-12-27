@@ -2,77 +2,120 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
-import { motion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
+import { ArrowUpRight } from "lucide-react";
 import ProjectCard from "./ProjectCard";
 
+const CATEGORIES = ["All", "Web", "Mobile", "Design"];
+const settle = [0.16, 1, 0.3, 1];
+
 export default function ProjectShowcase({ projects }) {
-  const [activeDot, setActiveDot] = useState(0);
+  const [selectedCategory, setSelectedCategory] = useState("All");
+
+  const filtered =
+    selectedCategory === "All"
+      ? projects
+      : projects.filter((p) => p.category === selectedCategory);
 
   return (
     <section
       id="projects"
-      className="mx-auto max-w-[1120px] border-t border-[#d5dceb] px-6 py-20 dark:border-[#1d2742]"
+      className="mx-auto max-w-[1200px] border-b border-zinc-200 px-5 py-20 dark:border-zinc-800 sm:px-8 sm:py-24"
       aria-labelledby="featured-heading"
     >
-      <motion.div
-        initial={{ opacity: 0.9, y: 14 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: "some" }}
-        transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-        className="mb-12 flex flex-col items-center text-center"
-      >
-        <span className="font-mono text-[12px] font-medium uppercase tracking-[0.14em] text-[#2d3562] dark:text-[#a5b4fc]">
-          Featured Projects
-        </span>
-        <h2
-          id="featured-heading"
-          className="mt-2 text-[32px] font-bold leading-[1.15] tracking-[-0.02em] text-[#14192b] dark:text-[#eef2ff] md:text-[38px]"
-        >
-          Some of My Recent Work
-        </h2>
-        <span
-          className="mt-4 h-[2px] w-14 rounded-full bg-gradient-to-r from-[#0d395c] via-[#2d3562] to-[#572153] dark:from-[#7cc4fa] dark:via-[#a5b4fc] dark:to-[#e0a3d8]"
-          aria-hidden="true"
-        />
-      </motion.div>
-
-      <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        {projects.map((project, index) => (
-          <ProjectCard
-            key={project.slug}
-            project={project}
-            index={index}
-            preload={index === 0}
-          />
-        ))}
-      </div>
-
-      <div className="mt-10 flex flex-col items-center gap-6">
-        <div className="flex items-center gap-2" role="tablist" aria-label="Featured projects indicators">
-          {projects.map((project, index) => (
-            <button
-              key={project.slug}
-              type="button"
-              role="tab"
-              aria-selected={activeDot === index}
-              aria-label={`Highlight project ${index + 1}`}
-              onClick={() => setActiveDot(index)}
-              className={`h-2 rounded-full transition-all duration-300 ${
-                activeDot === index
-                  ? "w-6 bg-[#2d3562] dark:bg-[#a5b4fc]"
-                  : "w-2 bg-[#d5dceb] hover:bg-[#4a5470] dark:bg-[#1d2742] dark:hover:bg-[#96a3c2]"
-              }`}
-            />
-          ))}
+      <div className="mb-10 flex flex-col justify-between gap-6 sm:mb-12 md:flex-row md:items-end">
+        <div>
+          <p className="mb-3 text-xs font-medium text-[#0D395C] dark:text-[#7CC4FA]">
+            Selected work
+          </p>
+          <h2
+            id="featured-heading"
+            className="font-display text-3xl font-bold tracking-tight text-[#14192B] dark:text-[#EEF2FF] sm:text-4xl"
+          >
+            Built products &amp; engineering studies.
+          </h2>
         </div>
 
+        <div
+          role="tablist"
+          aria-label="Filter projects by category"
+          className="inline-flex items-center gap-1 self-start rounded-lg border border-zinc-200/80 bg-zinc-100 p-1 dark:border-zinc-800 dark:bg-zinc-900 md:self-auto"
+        >
+          {CATEGORIES.map((category) => {
+            const active = selectedCategory === category;
+            return (
+              <button
+                key={category}
+                role="tab"
+                aria-selected={active}
+                type="button"
+                onClick={() => setSelectedCategory(category)}
+                className={`relative shrink-0 cursor-pointer whitespace-nowrap rounded-md px-3.5 py-1.5 text-xs font-medium transition-colors ${
+                  active
+                    ? "text-[#0B0D12] dark:text-[#F4F5F7]"
+                    : "text-zinc-600 hover:text-[#0B0D12] dark:text-zinc-400 dark:hover:text-[#F4F5F7]"
+                }`}
+              >
+                {active && (
+                  <motion.span
+                    layoutId="project-filter-active-home"
+                    transition={{ type: "spring", stiffness: 460, damping: 36 }}
+                    className="shadow-xs absolute inset-0 rounded-md bg-white dark:bg-zinc-800"
+                  />
+                )}
+                <span className="relative z-10">{category}</span>
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      <motion.div layout className="grid grid-cols-1 gap-6 sm:gap-7 md:grid-cols-2 lg:grid-cols-12">
+        <AnimatePresence mode="popLayout">
+          {filtered.map((project, index) => {
+            const isWide = selectedCategory === "All" && index === 0;
+            const colSpan = isWide
+              ? "lg:col-span-7"
+              : index === 1 && selectedCategory === "All"
+                ? "lg:col-span-5"
+                : "lg:col-span-6";
+
+            return (
+              <ProjectCard
+                key={project.slug}
+                project={project}
+                index={index}
+                preload={index === 0}
+                className={colSpan}
+                tallCover={isWide}
+              />
+            );
+          })}
+        </AnimatePresence>
+      </motion.div>
+
+      {filtered.length === 0 && (
+        <div className="mt-6 rounded-2xl border border-dashed border-zinc-300 py-14 text-center dark:border-zinc-800">
+          <p className="text-sm text-zinc-600 dark:text-zinc-400">
+            No {selectedCategory.toLowerCase()} projects published yet.
+          </p>
+          <button
+            type="button"
+            onClick={() => setSelectedCategory("All")}
+            className="mt-4 cursor-pointer rounded-lg border border-zinc-300 px-4 py-2 text-xs font-medium text-[#0B0D12] transition-colors hover:border-[#1D4ED8] dark:border-zinc-700 dark:text-[#F4F5F7]"
+          >
+            Show all
+          </button>
+        </div>
+      )}
+
+      <div className="mt-10 flex justify-end">
         <Link
           href="/projects"
-          className="inline-flex items-center gap-1.5 font-mono text-[12px] font-medium uppercase tracking-[0.06em] text-[#2d3562] transition-colors hover:text-[#0d395c] dark:text-[#a5b4fc] dark:hover:text-[#7cc4fa]"
+          className="inline-flex items-center gap-2 text-sm font-semibold text-[#2D3562] transition-colors hover:text-[#572153] dark:text-[#A5B4FC] dark:hover:text-[#E0A3D8]"
         >
-          View all projects
-          <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+          <span>Browse all projects</span>
+          <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
         </Link>
       </div>
     </section>

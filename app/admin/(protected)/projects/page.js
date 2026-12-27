@@ -1,10 +1,10 @@
 import Link from "next/link";
 import { Plus } from "lucide-react";
 import AdminProjectList from "@/components/admin/AdminProjectList";
-import { getAllProjects } from "@/lib/projects";
+import { getAdminProjects } from "@/lib/projects";
 
 export default async function AdminProjectsPage() {
-  const projects = await getAllProjects();
+  const projects = await getAdminProjects();
 
   return (
     <section>

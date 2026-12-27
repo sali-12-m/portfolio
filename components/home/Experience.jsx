@@ -1,58 +1,132 @@
+"use client";
+
+import { useRef, useState } from "react";
+import { motion, useScroll, useTransform } from "motion/react";
 import { site } from "@/data/site";
 
-const dotColors = [
-  "bg-[#2d3562] dark:bg-[#a5b4fc]",
-  "bg-[#0d395c] dark:bg-[#7cc4fa]",
-  "bg-[#572153] dark:bg-[#e0a3d8]",
-];
-
 export default function Experience() {
+  const [filter, setFilter] = useState("All");
+  const containerRef = useRef(null);
+
+  const { scrollYProgress } = useScroll({
+    target: containerRef,
+    offset: ["start 80%", "end 60%"],
+  });
+  const lineScaleY = useTransform(scrollYProgress, [0, 1], [0, 1]);
+
+  const items =
+    filter === "All"
+      ? site.experience
+      : site.experience.filter((item) => item.type === filter);
+
   return (
     <section
       id="experience"
-      className="mx-auto max-w-[1120px] border-t border-[#d5dceb] px-6 py-16 dark:border-[#1d2742]"
+      className="mx-auto max-w-[1200px] border-b border-zinc-200 px-5 py-20 dark:border-zinc-800 sm:px-8 sm:py-24"
       aria-labelledby="experience-heading"
     >
-      <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
-        <div className="lg:col-span-4">
-          <span className="font-mono text-[12px] uppercase tracking-[0.06em] text-[#0d395c] dark:text-[#7cc4fa]">
-            03 // EXECUTION_LOG
-          </span>
+      <div className="mb-12 flex flex-col justify-between gap-6 md:flex-row md:items-end">
+        <div>
+          <p className="mb-3 text-xs font-medium text-[#0D395C] dark:text-[#7CC4FA]">
+            Experience &amp; education
+          </p>
           <h2
             id="experience-heading"
-            className="mt-2 text-[32px] font-bold leading-[1.2] tracking-[-0.02em] text-[#14192b] dark:text-[#eef2ff]"
+            className="font-display text-3xl font-bold tracking-tight text-[#14192B] dark:text-[#EEF2FF] sm:text-4xl"
           >
-            Experience &amp; Education
+            Engineering practice &amp; studies.
           </h2>
-          <p className="mt-2 text-[14px] leading-[1.6] text-[#4a5470] dark:text-[#96a3c2]">
-            Engineering practice, academic foundations, and independent systems work.
-          </p>
         </div>
 
-        <ol className="space-y-8 border-l border-[#d5dceb] pl-6 dark:border-[#1d2742] lg:col-span-8">
-          {site.experience.map((item, idx) => (
-            <li key={item.title} className="relative">
+        <div className="inline-flex items-center gap-1 self-start rounded-lg border border-zinc-200/80 bg-zinc-100 p-1 dark:border-zinc-800 dark:bg-zinc-900 md:self-auto">
+          {["All", "Work", "Education"].map((tab) => (
+            <button
+              key={tab}
+              type="button"
+              onClick={() => setFilter(tab)}
+              className={`relative shrink-0 cursor-pointer whitespace-nowrap rounded-md px-3.5 py-1.5 text-xs font-medium transition-colors ${
+                filter === tab
+                  ? "text-[#0B0D12] dark:text-[#F4F5F7]"
+                  : "text-zinc-600 hover:text-[#0B0D12] dark:text-zinc-400 dark:hover:text-[#F4F5F7]"
+              }`}
+            >
+              {filter === tab && (
+                <motion.span
+                  layoutId="timeline-filter-pill"
+                  transition={{ type: "spring", stiffness: 460, damping: 36 }}
+                  className="shadow-xs absolute inset-0 rounded-md bg-white dark:bg-zinc-800"
+                />
+              )}
+              <span className="relative z-10">{tab}</span>
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div ref={containerRef} className="relative pl-6 sm:pl-10">
+        <div
+          aria-hidden="true"
+          className="absolute bottom-2 left-1.5 top-2 w-px bg-zinc-200 dark:bg-zinc-800 sm:left-2.5"
+        />
+        <motion.div
+          aria-hidden="true"
+          style={{ scaleY: lineScaleY, transformOrigin: "top" }}
+          className="jewel-gradient absolute bottom-2 left-1.5 top-2 -ml-[0.5px] w-[2px] sm:left-2.5"
+        />
+
+        <div className="space-y-10 sm:space-y-12">
+          {items.map((item, idx) => (
+            <motion.div
+              key={item.id || item.title}
+              initial={{ opacity: 0.9, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: "some" }}
+              transition={{ duration: 0.45, delay: idx * 0.05, ease: [0.16, 1, 0.3, 1] }}
+              className="relative grid grid-cols-1 gap-3 md:grid-cols-12 md:gap-8"
+            >
               <span
                 aria-hidden="true"
-                className={`absolute -left-[29px] top-1.5 h-2.5 w-2.5 rounded-full border-2 border-[#f4f6fb] dark:border-[#050811] ${
-                  dotColors[idx % dotColors.length]
-                }`}
+                className="absolute -left-[22px] top-1.5 h-2.5 w-2.5 rounded-full border-2 border-[#572153] bg-[#F4F6FB] dark:border-[#E0A3D8] dark:bg-[#050811] sm:-left-[34px]"
               />
-              <p className="font-mono text-[12px] font-medium uppercase tracking-[0.06em] text-[#0d395c] dark:text-[#7cc4fa]">
-                {item.period}
-              </p>
-              <h3 className="mt-1 text-[18px] font-semibold text-[#14192b] dark:text-[#eef2ff]">
-                {item.title}
-              </h3>
-              <p className="text-[13px] font-medium text-[#4a5470] dark:text-[#96a3c2]">
-                {item.organization}
-              </p>
-              <p className="mt-2 max-w-2xl text-[14px] leading-[1.65] text-[#4a5470] dark:text-[#96a3c2]">
-                {item.summary}
-              </p>
-            </li>
+
+              <div className="md:col-span-3">
+                <div className="font-mono text-xs tabular-nums text-zinc-500 dark:text-zinc-400">
+                  {item.period}
+                </div>
+                <div className="mt-1 text-xs text-zinc-500">
+                  {item.type} &middot; {item.location}
+                </div>
+              </div>
+
+              <div className="border-b border-zinc-200/80 pb-8 last:border-b-0 dark:border-zinc-800/80 md:col-span-9">
+                <h3 className="font-display text-xl font-bold text-[#0B0D12] dark:text-[#F4F5F7]">
+                  {item.title}
+                </h3>
+                <div className="mt-0.5 text-sm font-medium text-[#0D395C] dark:text-[#7CC4FA]">
+                  {item.organization}
+                </div>
+                <p className="mt-3 max-w-[65ch] text-sm leading-relaxed text-zinc-600 dark:text-zinc-400 sm:text-[15px]">
+                  {item.summary}
+                </p>
+                {item.highlights?.length > 0 && (
+                  <ul className="mt-3 space-y-1.5 text-sm text-zinc-600 dark:text-zinc-400">
+                    {item.highlights.map((h) => (
+                      <li key={h} className="flex items-start gap-2.5">
+                        <span
+                          aria-hidden="true"
+                          className="mt-0.5 text-zinc-400 dark:text-zinc-600"
+                        >
+                          &mdash;
+                        </span>
+                        <span>{h}</span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+            </motion.div>
           ))}
-        </ol>
+        </div>
       </div>
     </section>
   );

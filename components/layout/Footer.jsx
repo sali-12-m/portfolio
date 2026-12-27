@@ -1,33 +1,98 @@
 import Link from "next/link";
 import { site } from "@/data/site";
+import ThemeToggle from "./ThemeToggle";
 
 export default function Footer() {
   return (
-    <footer className="cyber-footer-line w-full border-t border-[#d5dceb] bg-[#f4f6fb]/80 dark:border-[#1d2742] dark:bg-[#050811]/80">
-      <div className="mx-auto flex max-w-[1120px] flex-col gap-4 px-6 py-7 font-mono text-[12px] uppercase tracking-[0.06em] text-[#4a5470] dark:text-[#96a3c2] sm:flex-row sm:items-center sm:justify-between">
-        <p className="flex flex-wrap items-center gap-2">
-          <span>&copy; 2026 SM // BUILT_WITH_NEXT.JS</span>
-          <span className="inline-flex items-center gap-1.5 text-[#10b981]">
-            <span className="telemetry-pulse h-1.5 w-1.5 rounded-full bg-[#10b981]" aria-hidden="true" />
-            SYSTEM: ONLINE
-          </span>
-        </p>
-        <div className="flex flex-wrap items-center gap-5">
-          <Link href="/projects" className="transition-colors hover:text-[#14192b] dark:hover:text-[#eef2ff]">
-            PROJECTS
+    <footer className="border-t border-[#D5DCEB] bg-[#F4F6FB] transition-colors duration-300 dark:border-[#1D2742] dark:bg-[#050811]">
+      <div className="mx-auto flex max-w-[1200px] flex-col justify-between gap-8 px-5 py-12 sm:px-8 md:flex-row md:items-center">
+        <div>
+          <Link
+            href="/"
+            className="font-display text-base font-bold tracking-tight text-[#0B0D12] dark:text-[#F4F5F7]"
+          >
+            {site.name}
           </Link>
-          <Link href="/blog" className="transition-colors hover:text-[#14192b] dark:hover:text-[#eef2ff]">
-            BLOG
+          <p className="mt-1.5 text-sm text-zinc-600 dark:text-zinc-400">
+            {site.role} &middot; {site.location}
+          </p>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-x-6 gap-y-3 text-sm text-zinc-600 dark:text-zinc-400">
+          <Link
+            href="/projects"
+            className="transition-colors hover:text-[#0B0D12] dark:hover:text-[#F4F5F7]"
+          >
+            Projects
           </Link>
-          <Link href="/contact" className="transition-colors hover:text-[#14192b] dark:hover:text-[#eef2ff]">
-            CONTACT
+          <Link
+            href="/blog"
+            className="transition-colors hover:text-[#0B0D12] dark:hover:text-[#F4F5F7]"
+          >
+            Writing
           </Link>
+          <Link
+            href="/contact"
+            className="transition-colors hover:text-[#0B0D12] dark:hover:text-[#F4F5F7]"
+          >
+            Contact
+          </Link>
+        </div>
+
+        <div className="flex items-center gap-4">
+          <ThemeToggle showLabel />
+        </div>
+      </div>
+
+      <div className="mx-auto flex max-w-[1200px] flex-col justify-between gap-4 px-5 pb-8 text-xs text-zinc-500 sm:flex-row sm:items-center sm:px-8">
+        <span>
+          &copy; {new Date().getFullYear()} {site.name}. Built with Next.js &amp; Tailwind CSS.
+        </span>
+        <div className="flex flex-wrap items-center gap-x-5 gap-y-2.5">
+          {site.linkedin && (
+            <a
+              href={site.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-zinc-600 transition-colors hover:text-[#0B0D12] dark:text-zinc-400 dark:hover:text-[#F4F5F7]"
+            >
+              LinkedIn
+            </a>
+          )}
+          {site.github && (
+            <a
+              href={site.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-zinc-600 transition-colors hover:text-[#0B0D12] dark:text-zinc-400 dark:hover:text-[#F4F5F7]"
+            >
+              GitHub
+            </a>
+          )}
           <a
             href={`mailto:${site.email}`}
-            className="transition-colors hover:text-[#14192b] dark:hover:text-[#eef2ff]"
+            className="text-zinc-600 transition-colors hover:text-[#0B0D12] dark:text-zinc-400 dark:hover:text-[#F4F5F7]"
           >
-            EMAIL
+            Email
           </a>
+          {site.phone && (
+            <a
+              href={site.phoneHref}
+              className="text-zinc-600 transition-colors hover:text-[#0B0D12] dark:text-zinc-400 dark:hover:text-[#F4F5F7]"
+            >
+              Phone ({site.phone})
+            </a>
+          )}
+          {site.whatsappUrl && (
+            <a
+              href={site.whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-zinc-600 transition-colors hover:text-[#0B0D12] dark:text-zinc-400 dark:hover:text-[#F4F5F7]"
+            >
+              WhatsApp
+            </a>
+          )}
         </div>
       </div>
     </footer>

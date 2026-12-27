@@ -52,43 +52,36 @@ export default async function BlogPostPage({ params }) {
   }
 
   return (
-    <article className="mx-auto max-w-3xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
+    <article className="mx-auto max-w-[780px] px-5 py-12 sm:px-8 sm:py-16">
       <Link
         href="/blog"
-        className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 transition-colors hover:text-brand dark:text-slate-400 dark:hover:text-teal-400"
+        className="mb-10 inline-flex items-center gap-2 text-sm font-medium text-zinc-600 transition-colors hover:text-[#0B0D12] dark:text-zinc-400 dark:hover:text-[#F4F5F7]"
       >
         <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-        Back to blog
+        <span>Back to writing</span>
       </Link>
 
-      <header className="mt-6 border-b border-slate-200 pb-6 dark:border-slate-800">
-        <time
-          dateTime={post.publishedAt || undefined}
-          className="font-mono text-xs font-semibold uppercase tracking-wider text-brand dark:text-teal-400"
-        >
-          {formatDate(post.publishedAt)}
-        </time>
-        <h1 className="mt-2 text-3xl font-bold tracking-tight text-slate-900 dark:text-slate-100 sm:text-4xl">
+      <header className="border-b border-zinc-200 pb-8 dark:border-zinc-800">
+        <div className="mb-3 flex flex-wrap items-center gap-2 text-xs text-zinc-500 dark:text-zinc-400">
+          <time dateTime={post.publishedAt || undefined} className="font-mono tabular-nums">
+            {formatDate(post.publishedAt)}
+          </time>
+          {post.tags.length > 0 && (
+            <>
+              <span aria-hidden="true">&middot;</span>
+              <span>{post.tags.join(" · ")}</span>
+            </>
+          )}
+        </div>
+        <h1 className="font-display text-3xl font-bold leading-[1.08] tracking-tight text-[#0B0D12] dark:text-[#F4F5F7] sm:text-5xl">
           {post.title}
         </h1>
-        <p className="mt-3 text-lg leading-relaxed text-slate-600 dark:text-slate-400">
+        <p className="mt-5 text-lg leading-relaxed text-zinc-600 dark:text-zinc-400">
           {post.excerpt}
         </p>
-        {post.tags.length > 0 && (
-          <ul className="mt-4 flex flex-wrap gap-2">
-            {post.tags.map((tag) => (
-              <li
-                key={tag}
-                className="rounded-full bg-slate-100 px-3 py-1 font-mono text-xs font-medium text-slate-700 dark:bg-slate-800 dark:text-slate-300"
-              >
-                {tag}
-              </li>
-            ))}
-          </ul>
-        )}
       </header>
 
-      <div className="markdown-body mt-8">
+      <div className="markdown-body mt-10 text-[16px]">
         <ReactMarkdown>{post.content}</ReactMarkdown>
       </div>
     </article>

@@ -6,6 +6,7 @@ import { AlertCircle, CheckCircle2, Loader2, Send } from "lucide-react";
 const initialValues = {
   name: "",
   email: "",
+  subject: "",
   message: "",
   website: "",
 };
@@ -28,6 +29,7 @@ export default function ContactForm() {
 
     const trimmedName = form.name.trim();
     const trimmedEmail = form.email.trim();
+    const trimmedSubject = form.subject.trim();
     const trimmedMessage = form.message.trim();
 
     if (trimmedName.length < 2) {
@@ -37,6 +39,14 @@ export default function ContactForm() {
 
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail)) {
       setStatus({ type: "error", text: "Please enter a valid email address." });
+      return;
+    }
+
+    if (trimmedSubject.length < 2) {
+      setStatus({
+        type: "error",
+        text: "Please enter a subject of at least 2 characters.",
+      });
       return;
     }
 
@@ -58,6 +68,7 @@ export default function ContactForm() {
         body: JSON.stringify({
           name: trimmedName,
           email: trimmedEmail,
+          subject: trimmedSubject,
           message: trimmedMessage,
           website: form.website,
         }),
@@ -92,7 +103,7 @@ export default function ContactForm() {
     <form
       onSubmit={handleSubmit}
       noValidate
-      className="rounded-xl border border-slate-200 bg-white p-6 shadow-xs dark:border-slate-800 dark:bg-slate-900 sm:p-8"
+      className="space-y-5 rounded-2xl border border-zinc-200 bg-white p-6 dark:border-zinc-800 dark:bg-[#0E1015] sm:p-8"
     >
       <div
         aria-hidden="true"
@@ -110,13 +121,13 @@ export default function ContactForm() {
         />
       </div>
 
-      <div className="space-y-5">
+      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
         <div>
           <label
             htmlFor="name"
-            className="block text-sm font-medium text-slate-900 dark:text-slate-100"
+            className="mb-2 block text-xs font-medium text-zinc-700 dark:text-zinc-300"
           >
-            Name
+            Your name
           </label>
           <input
             id="name"
@@ -129,16 +140,16 @@ export default function ContactForm() {
             onChange={handleChange}
             disabled={submitting}
             placeholder="Your name"
-            className="mt-1.5 block w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-brand disabled:opacity-60 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:border-teal-400"
+            className="w-full rounded-lg border border-zinc-300 bg-[#FAFAFB] px-3.5 py-2.5 text-sm text-[#0B0D12] transition-colors placeholder:text-zinc-400 focus:border-[#1D4ED8] focus:outline-none disabled:opacity-60 dark:border-zinc-700 dark:bg-[#07080A] dark:text-[#F4F5F7] dark:placeholder:text-zinc-600 dark:focus:border-[#3B82F6]"
           />
         </div>
 
         <div>
           <label
             htmlFor="email"
-            className="block text-sm font-medium text-slate-900 dark:text-slate-100"
+            className="mb-2 block text-xs font-medium text-zinc-700 dark:text-zinc-300"
           >
-            Email
+            Email address
           </label>
           <input
             id="email"
@@ -151,44 +162,70 @@ export default function ContactForm() {
             onChange={handleChange}
             disabled={submitting}
             placeholder="you@example.com"
-            className="mt-1.5 block w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-brand disabled:opacity-60 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:border-teal-400"
+            className="w-full rounded-lg border border-zinc-300 bg-[#FAFAFB] px-3.5 py-2.5 text-sm text-[#0B0D12] transition-colors placeholder:text-zinc-400 focus:border-[#1D4ED8] focus:outline-none disabled:opacity-60 dark:border-zinc-700 dark:bg-[#07080A] dark:text-[#F4F5F7] dark:placeholder:text-zinc-600 dark:focus:border-[#3B82F6]"
           />
         </div>
+      </div>
 
-        <div>
-          <div className="flex items-center justify-between">
-            <label
-              htmlFor="message"
-              className="block text-sm font-medium text-slate-900 dark:text-slate-100"
-            >
-              Message
-            </label>
-            <span className="font-mono text-xs text-slate-500 dark:text-slate-400">
-              {form.message.length}/2000
-            </span>
-          </div>
-          <textarea
-            id="message"
-            name="message"
-            rows={5}
-            required
-            maxLength={2000}
-            value={form.message}
-            onChange={handleChange}
-            disabled={submitting}
-            placeholder="Tell me about the role, project, or question..."
-            className="mt-1.5 block w-full resize-y rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-brand disabled:opacity-60 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:border-teal-400"
-          />
+      <div>
+        <div className="mb-2 flex items-center justify-between">
+          <label
+            htmlFor="subject"
+            className="block text-xs font-medium text-zinc-700 dark:text-zinc-300"
+          >
+            Subject
+          </label>
+          <span className="font-mono text-xs tabular-nums text-zinc-500 dark:text-zinc-400">
+            {form.subject.length}/150
+          </span>
         </div>
+        <input
+          id="subject"
+          name="subject"
+          type="text"
+          required
+          maxLength={150}
+          value={form.subject}
+          onChange={handleChange}
+          disabled={submitting}
+          placeholder="Internship opportunity, collaboration, or question"
+          className="w-full rounded-lg border border-zinc-300 bg-[#FAFAFB] px-3.5 py-2.5 text-sm text-[#0B0D12] transition-colors placeholder:text-zinc-400 focus:border-[#1D4ED8] focus:outline-none disabled:opacity-60 dark:border-zinc-700 dark:bg-[#07080A] dark:text-[#F4F5F7] dark:placeholder:text-zinc-600 dark:focus:border-[#3B82F6]"
+        />
+      </div>
+
+      <div>
+        <div className="mb-2 flex items-center justify-between">
+          <label
+            htmlFor="message"
+            className="block text-xs font-medium text-zinc-700 dark:text-zinc-300"
+          >
+            Message
+          </label>
+          <span className="font-mono text-xs tabular-nums text-zinc-500 dark:text-zinc-400">
+            {form.message.length}/2000
+          </span>
+        </div>
+        <textarea
+          id="message"
+          name="message"
+          rows={5}
+          required
+          maxLength={2000}
+          value={form.message}
+          onChange={handleChange}
+          disabled={submitting}
+          placeholder="Tell me about the role, project, or question..."
+          className="w-full resize-y rounded-lg border border-zinc-300 bg-[#FAFAFB] px-3.5 py-2.5 text-sm text-[#0B0D12] transition-colors placeholder:text-zinc-400 focus:border-[#1D4ED8] focus:outline-none disabled:opacity-60 dark:border-zinc-700 dark:bg-[#07080A] dark:text-[#F4F5F7] dark:placeholder:text-zinc-600 dark:focus:border-[#3B82F6]"
+        />
       </div>
 
       {status.type === "success" && (
         <div
           role="status"
           aria-live="polite"
-          className="mt-5 flex items-start gap-2.5 rounded-lg border border-teal-200 bg-teal-50 px-4 py-3 text-sm text-teal-900 dark:border-teal-800 dark:bg-teal-950/60 dark:text-teal-200"
+          className="flex items-start gap-2.5 rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-900 dark:border-emerald-900 dark:bg-emerald-950/60 dark:text-emerald-200"
         >
-          <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-brand dark:text-teal-400" aria-hidden="true" />
+          <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
           <p>{status.text}</p>
         </div>
       )}
@@ -196,30 +233,36 @@ export default function ContactForm() {
       {status.type === "error" && (
         <div
           role="alert"
-          className="mt-5 flex items-start gap-2.5 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-900 dark:border-red-900 dark:bg-red-950/60 dark:text-red-200"
+          className="flex items-start gap-2.5 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-900 dark:border-red-900 dark:bg-red-950/60 dark:text-red-200"
         >
           <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-red-700 dark:text-red-400" aria-hidden="true" />
           <p>{status.text}</p>
         </div>
       )}
 
-      <button
-        type="submit"
-        disabled={submitting}
-        className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-lg bg-brand px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-brand-hover disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
-      >
-        {submitting ? (
-          <>
-            <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
-            Sending...
-          </>
-        ) : (
-          <>
-            <Send className="h-4 w-4" aria-hidden="true" />
-            Send message
-          </>
-        )}
-      </button>
+      <div className="flex flex-wrap items-center justify-between gap-4 pt-1">
+        <span className="text-xs text-zinc-500 dark:text-zinc-400">
+          Validated with Zod &middot; rate-limited via Redis
+        </span>
+
+        <button
+          type="submit"
+          disabled={submitting}
+          className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-lg bg-[#2D3562] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#572153] disabled:cursor-not-allowed disabled:opacity-60 dark:hover:bg-[#36407A] sm:w-auto"
+        >
+          {submitting ? (
+            <>
+              <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+              <span>Sending...</span>
+            </>
+          ) : (
+            <>
+              <Send className="h-4 w-4" aria-hidden="true" />
+              <span>Send message</span>
+            </>
+          )}
+        </button>
+      </div>
     </form>
   );
 }

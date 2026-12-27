@@ -91,7 +91,7 @@ export default function AdminProjectList({ initialProjects }) {
 
       {projects.map((project, index) => (
         <div
-          key={project.id}
+          key={project.id || project.slug}
           className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900"
         >
           <div className="min-w-0 flex-1">

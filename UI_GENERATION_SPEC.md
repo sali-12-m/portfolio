@@ -8,6 +8,9 @@
 
 - **Framework:** Next.js `16.5.3` (App Router, Turbopack), React `18.3.0`
 - **Styling:** Tailwind CSS `3.4.0` (`darkMode: "class"`)
+- **Color Palette (Stealth-Cyber Jewel Tones):**
+  - **Dark Mode (Default):** Canvas `#050811`, Panel `#0C1222`, Subtle `#111930`, Border `#1D2742`, Primary Indigo `#2D3562` (`#A5B4FC` lifted text), Ocean `#0D395C` (`#7CC4FA`), Plum `#572153` (`#E0A3D8`), Primary Text `#EEF2FF`, Muted `#96A3C2`.
+  - **Day Mode:** Canvas `#F4F6FB`, Panel `#FFFFFF`, Border `#D5DCEB`, Primary Text `#14192B`, Muted `#4A5470`.
 - **Icons & Motion:** `lucide-react` (`^1.95.0`), `motion` (`^15.0.3`, import from `"motion/react"`)
 - **Markdown:** `react-markdown` (`^10.1.0`)
 - **Validation:** `zod` (`^4.6.7`)
