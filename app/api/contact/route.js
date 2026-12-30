@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { connectDB } from "@/lib/mongodb";
 import { sendContactEmail } from "@/lib/email";
-import { contactRateLimit } from "@/lib/rate-limit";
+import { getContactRateLimit } from "@/lib/rate-limit";
 import { contactSchema } from "@/lib/validators";
 import { Message } from "@/models/Message";
 
@@ -12,7 +12,7 @@ export async function POST(request) {
     "anonymous";
 
   try {
-    const { success, limit, remaining, reset } = await contactRateLimit.limit(ip);
+    const { success, limit, remaining, reset } = await getContactRateLimit().limit(ip);
 
     if (!success) {
       const retryAfter = Math.max(1, Math.ceil((reset - Date.now()) / 1000));
