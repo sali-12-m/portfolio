@@ -6,6 +6,7 @@ import BlogShowcase from "@/components/blog/BlogShowcase";
 import ContactSection from "@/components/home/ContactSection";
 import ProjectShowcase from "@/components/projects/ProjectShowcase";
 import { connectDB } from "@/lib/mongodb";
+import { getCodeforcesStats } from "@/lib/codeforces";
 import { getContactInfo } from "@/lib/contact-info";
 import { getPublishedPosts } from "@/lib/posts";
 import { getAllProjects } from "@/lib/projects";
@@ -34,17 +35,18 @@ async function getAvatarUrl() {
 }
 
 export default async function HomePage() {
-  const [projects, posts, avatarUrl, contacts] = await Promise.all([
+  const [projects, posts, avatarUrl, contacts, codeforces] = await Promise.all([
     getAllProjects(),
     getPublishedPosts(),
     getAvatarUrl(),
     getContactInfo(),
+    getCodeforcesStats(),
   ]);
 
   return (
     <>
-      <Hero avatarUrl={avatarUrl} />
-      <About />
+      <Hero avatarUrl={avatarUrl} codeforces={codeforces} />
+      <About codeforces={codeforces} />
       <ToolsLearned />
       <ProjectShowcase projects={projects} />
       <Experience />

@@ -18,6 +18,9 @@ export const site = {
   whatsappUrl: "https://wa.me/251974185463",
   linkedin: "https://www.linkedin.com/in/salim-mohammed-a4a159377/",
   github: "https://github.com/sali-12-m",
+  codeforcesHandle: "salimm",
+  codeforces: "https://codeforces.com/profile/salimm",
+  codeforcesBaselineSolved: 363,
   cvUrl: "/cv.pdf",
   marqueeItems: [
     "Next.js 16",

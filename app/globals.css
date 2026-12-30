@@ -31,23 +31,101 @@
   background: linear-gradient(135deg, #0d395c 0%, #2d3562 52%, #572153 100%);
 }
 
-@keyframes marquee-scroll {
-  0% {
-    transform: translate3d(0, 0, 0);
-  }
-  100% {
-    transform: translate3d(-50%, 0, 0);
+.marquee-3d-mask {
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    #000 9%,
+    #000 91%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    #000 9%,
+    #000 91%,
+    transparent 100%
+  );
+}
+
+.marquee-3d-viewport {
+  --ring-r: 620px;
+  --ring-w: calc(var(--ring-r) * 0.24285);
+  --panel-h: 46px;
+  perspective: 1400px;
+  perspective-origin: 50% 46%;
+}
+
+@media (min-width: 640px) {
+  .marquee-3d-viewport {
+    --ring-r: clamp(600px, 66vw, 760px);
+    --panel-h: 50px;
+    perspective: 1800px;
+    perspective-origin: 50% 45%;
   }
 }
 
-.animate-marquee {
-  display: flex;
-  width: max-content;
-  animation: marquee-scroll 34s linear infinite;
+@media (min-width: 1024px) {
+  .marquee-3d-viewport {
+    --ring-r: clamp(700px, 65vw, 1180px);
+    --panel-h: 52px;
+    perspective: 2000px;
+    perspective-origin: 50% 45%;
+  }
 }
 
-.animate-marquee:hover {
-  animation-play-state: paused;
+.marquee-3d-stage {
+  position: absolute;
+  left: 50%;
+  top: 36px;
+  width: 0;
+  height: 0;
+  transform-style: preserve-3d;
+  transform: translateZ(calc(var(--ring-r) * -0.74)) rotateX(-11.5deg);
+}
+
+@media (min-width: 640px) {
+  .marquee-3d-stage {
+    top: 38px;
+    transform: translateZ(calc(var(--ring-r) * -0.74)) rotateX(-10deg);
+  }
+}
+
+@media (min-width: 1024px) {
+  .marquee-3d-stage {
+    top: 32px;
+    transform: translateZ(calc(var(--ring-r) * -0.74)) rotateX(-9deg);
+  }
+}
+
+.marquee-3d-ring {
+  position: relative;
+  width: 0;
+  height: 0;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.marquee-3d-panel {
+  position: absolute;
+  left: calc(var(--ring-w) / -2);
+  top: calc(var(--panel-h) / -2);
+  width: var(--ring-w);
+  height: var(--panel-h);
+  -webkit-touch-callout: none;
+  -webkit-user-drag: none;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.7),
+    0 12px 24px -16px rgba(20, 25, 43, 0.25);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transform: rotateY(calc(var(--panel-index) * var(--panel-step))) translateZ(var(--ring-r));
+}
+
+html.dark .marquee-3d-panel {
+  box-shadow:
+    inset 0 1px 0 rgba(165, 180, 252, 0.14),
+    0 14px 30px -14px rgba(0, 0, 0, 0.8);
 }
 
 @keyframes orbFloatA {
@@ -55,10 +133,10 @@
     transform: translate3d(0, 0, 0) scale(1);
   }
   50% {
-    transform: translate3d(60px, 40px, 0) scale(1.08);
+    transform: translate3d(110px, 75px, 0) scale(1.12);
   }
   100% {
-    transform: translate3d(-20px, 80px, 0) scale(0.96);
+    transform: translate3d(-35px, 120px, 0) scale(0.95);
   }
 }
 
@@ -67,10 +145,10 @@
     transform: translate3d(0, 0, 0) scale(1);
   }
   50% {
-    transform: translate3d(-70px, 50px, 0) scale(1.06);
+    transform: translate3d(-120px, 85px, 0) scale(1.1);
   }
   100% {
-    transform: translate3d(-30px, -40px, 0) scale(0.95);
+    transform: translate3d(-50px, -65px, 0) scale(0.94);
   }
 }
 
@@ -79,25 +157,42 @@
     transform: translate3d(0, 0, 0) scale(1);
   }
   50% {
-    transform: translate3d(55px, -45px, 0) scale(1.08);
+    transform: translate3d(95px, -80px, 0) scale(1.12);
   }
   100% {
-    transform: translate3d(-40px, -20px, 0) scale(0.97);
+    transform: translate3d(-65px, -35px, 0) scale(0.96);
+  }
+}
+
+@keyframes auroraSweep {
+  0% {
+    transform: translate3d(-8%, -6%, 0) rotate(-12deg) scale(1);
+  }
+  50% {
+    transform: translate3d(8%, 6%, 0) rotate(-6deg) scale(1.08);
+  }
+  100% {
+    transform: translate3d(-4%, 10%, 0) rotate(-15deg) scale(0.96);
   }
 }
 
 .ambient-orb-a {
-  animation: orbFloatA 22s ease-in-out infinite alternate;
+  animation: orbFloatA 18s ease-in-out infinite alternate;
   will-change: transform;
 }
 
 .ambient-orb-b {
-  animation: orbFloatB 26s ease-in-out infinite alternate;
+  animation: orbFloatB 22s ease-in-out infinite alternate;
   will-change: transform;
 }
 
 .ambient-orb-c {
-  animation: orbFloatC 20s ease-in-out infinite alternate;
+  animation: orbFloatC 17s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.ambient-aurora-sweep {
+  animation: auroraSweep 24s ease-in-out infinite alternate;
   will-change: transform;
 }
 
@@ -106,10 +201,10 @@
     scroll-behavior: auto;
   }
 
-  .animate-marquee,
   .ambient-orb-a,
   .ambient-orb-b,
-  .ambient-orb-c {
+  .ambient-orb-c,
+  .ambient-aurora-sweep {
     animation: none;
   }
 

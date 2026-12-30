@@ -1,12 +1,279 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { motion } from "motion/react";
 import { ArrowDownRight, ArrowUpRight, Layers, ShieldCheck } from "lucide-react";
 import { site } from "@/data/site";
 
 const settle = [0.16, 1, 0.3, 1];
+const RING_ITEMS = [...site.marqueeItems, ...site.marqueeItems];
+const PANEL_STEP = 360 / RING_ITEMS.length;
+
+function shortestAngleDelta(current, target) {
+  return (((target - current) % 360) + 540) % 360 - 180;
+}
+
+function getFrontPanelIndex(angle) {
+  const raw = Math.round(-angle / PANEL_STEP);
+  return ((raw % RING_ITEMS.length) + RING_ITEMS.length) % RING_ITEMS.length;
+}
+
+function InteractiveSkillsRing() {
+  const ringRef = useRef(null);
+  const angleRef = useRef(0);
+  const targetAngleRef = useRef(null);
+  const velocityRef = useRef(0);
+  const directionRef = useRef(1);
+  const dragRef = useRef({
+    active: false,
+    pointerId: null,
+    startX: 0,
+    lastX: 0,
+    lastTime: 0,
+    startAngle: 0,
+    moved: false,
+  });
+
+  const [isPaused, setIsPaused] = useState(false);
+  const [selectedIndex, setSelectedIndex] = useState(null);
+
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setIsPaused(true);
+    }
+  }, []);
+
+  useEffect(() => {
+    let rafId;
+    let lastTime = performance.now();
+
+    function tick(now) {
+      const dt = Math.min(0.05, (now - lastTime) / 1000);
+      lastTime = now;
+
+      if (dragRef.current.active) {
+        // Angle is updated directly by pointer movement while dragging
+      } else if (targetAngleRef.current !== null) {
+        const diff = targetAngleRef.current - angleRef.current;
+        if (Math.abs(diff) < 0.05) {
+          angleRef.current = targetAngleRef.current;
+          targetAngleRef.current = null;
+        } else {
+          angleRef.current += diff * Math.min(1, dt * 10);
+        }
+      } else if (Math.abs(velocityRef.current) > 0.2) {
+        angleRef.current += velocityRef.current * dt;
+        velocityRef.current *= Math.exp(-5.5 * dt);
+      } else if (!isPaused) {
+        angleRef.current -= directionRef.current * (360 / 56) * dt;
+      }
+
+      if (ringRef.current) {
+        ringRef.current.style.transform = `rotateY(${angleRef.current}deg)`;
+      }
+
+      rafId = requestAnimationFrame(tick);
+    }
+
+    rafId = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(rafId);
+  }, [isPaused]);
+
+  useEffect(() => {
+    function handleWindowPointerMove(event) {
+      if (!dragRef.current.active) return;
+      if (
+        dragRef.current.pointerId !== null &&
+        event.pointerId !== dragRef.current.pointerId
+      ) {
+        return;
+      }
+
+      const dxTotal = event.clientX - dragRef.current.startX;
+      if (Math.abs(dxTotal) > 5) {
+        dragRef.current.moved = true;
+      }
+
+      const now = performance.now();
+      const dt = Math.max(0.008, (now - dragRef.current.lastTime) / 1000);
+      const dxStep = event.clientX - dragRef.current.lastX;
+      const degDelta = dxStep * 0.24;
+
+      if (Math.abs(dxStep) > 0.5) {
+        directionRef.current = dxStep < 0 ? 1 : -1;
+      }
+
+      velocityRef.current = Math.max(-180, Math.min(180, degDelta / dt));
+      angleRef.current = dragRef.current.startAngle + dxTotal * 0.24;
+
+      dragRef.current.lastX = event.clientX;
+      dragRef.current.lastTime = now;
+    }
+
+    function handleWindowPointerUp(event) {
+      if (!dragRef.current.active) return;
+      if (
+        event?.pointerId !== undefined &&
+        dragRef.current.pointerId !== null &&
+        event.pointerId !== dragRef.current.pointerId
+      ) {
+        return;
+      }
+
+      const didDrag = dragRef.current.moved;
+      dragRef.current.active = false;
+      dragRef.current.pointerId = null;
+
+      if (didDrag) {
+        setIsPaused(true);
+        setSelectedIndex(null);
+        setTimeout(() => {
+          dragRef.current.moved = false;
+        }, 0);
+      }
+    }
+
+    window.addEventListener("pointermove", handleWindowPointerMove);
+    window.addEventListener("pointerup", handleWindowPointerUp);
+    window.addEventListener("pointercancel", handleWindowPointerUp);
+    return () => {
+      window.removeEventListener("pointermove", handleWindowPointerMove);
+      window.removeEventListener("pointerup", handleWindowPointerUp);
+      window.removeEventListener("pointercancel", handleWindowPointerUp);
+    };
+  }, []);
+
+  function handlePointerDown(event) {
+    if (event.pointerType === "mouse" && event.button !== 0) return;
+    targetAngleRef.current = null;
+    velocityRef.current = 0;
+    const now = performance.now();
+    dragRef.current = {
+      active: true,
+      pointerId: event.pointerId ?? null,
+      startX: event.clientX,
+      lastX: event.clientX,
+      lastTime: now,
+      startAngle: angleRef.current,
+      moved: false,
+    };
+  }
+
+  function handleWheel(event) {
+    if (Math.abs(event.deltaX) <= Math.abs(event.deltaY)) return;
+    if (Math.abs(event.deltaX) < 1) return;
+    targetAngleRef.current = null;
+    velocityRef.current = 0;
+    setIsPaused(true);
+    setSelectedIndex(null);
+    directionRef.current = event.deltaX > 0 ? 1 : -1;
+    angleRef.current -= event.deltaX * 0.14;
+  }
+
+  function handlePanelClick(index) {
+    if (dragRef.current.moved) return;
+    velocityRef.current = 0;
+
+    if (isPaused && (selectedIndex === index || selectedIndex === null)) {
+      setSelectedIndex(null);
+      setIsPaused(false);
+      targetAngleRef.current = null;
+      return;
+    }
+
+    setIsPaused(true);
+    setSelectedIndex(index);
+    targetAngleRef.current =
+      angleRef.current + shortestAngleDelta(angleRef.current, -index * PANEL_STEP);
+  }
+
+  function handleKeyDown(event) {
+    if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+    event.preventDefault();
+    const delta = event.key === "ArrowRight" ? 1 : -1;
+    setIsPaused(true);
+    velocityRef.current = 0;
+    const baseAngle = targetAngleRef.current ?? angleRef.current;
+    const nextIndex =
+      (((getFrontPanelIndex(baseAngle) + delta) % RING_ITEMS.length) +
+        RING_ITEMS.length) %
+      RING_ITEMS.length;
+    setSelectedIndex(nextIndex);
+    targetAngleRef.current =
+      angleRef.current + shortestAngleDelta(angleRef.current, -nextIndex * PANEL_STEP);
+  }
+
+  return (
+    <div className="relative overflow-hidden py-2">
+      <div
+        aria-hidden="true"
+        className="jewel-gradient pointer-events-none absolute left-1/2 top-1/2 h-36 w-[min(96vw,1100px)] -translate-x-1/2 -translate-y-1/2 rounded-full opacity-15 blur-3xl dark:opacity-30"
+      />
+
+      <div className="mx-auto w-full max-w-[1360px] px-4 sm:px-8">
+        <div className="marquee-3d-mask relative w-full">
+          <div
+            onPointerDown={handlePointerDown}
+            onWheel={handleWheel}
+            onKeyDown={handleKeyDown}
+            onDragStart={(event) => event.preventDefault()}
+            className="marquee-3d-viewport relative h-[236px] w-full cursor-grab select-none touch-pan-y overscroll-x-contain active:cursor-grabbing sm:h-[248px] lg:h-[290px]"
+          >
+            <div className="marquee-3d-stage">
+              <div
+                ref={ringRef}
+                className="marquee-3d-ring"
+                style={{ "--panel-step": `${PANEL_STEP}deg` }}
+              >
+                {RING_ITEMS.map((item, index) => {
+                  const isSelected = selectedIndex === index;
+                  const dotColor =
+                    index % 3 === 0
+                      ? "bg-[#2D3562] dark:bg-[#A5B4FC]"
+                      : index % 3 === 1
+                        ? "bg-[#0D395C] dark:bg-[#7CC4FA]"
+                        : "bg-[#572153] dark:bg-[#E0A3D8]";
+
+                  return (
+                    <button
+                      key={`${item}-${index}`}
+                      type="button"
+                      onClick={() => handlePanelClick(index)}
+                      aria-pressed={isSelected}
+                      className={`marquee-3d-panel group flex cursor-grab touch-none items-center justify-center gap-2 border px-2.5 text-center text-[10.5px] font-medium transition-colors duration-200 active:cursor-grabbing sm:px-3.5 sm:text-xs md:text-[13px] ${
+                        isSelected
+                          ? "border-[#2D3562] bg-white text-[#2D3562] dark:border-[#A5B4FC] dark:bg-[#111930] dark:text-[#EEF2FF]"
+                          : "border-[#D5DCEB]/90 bg-white/95 text-[#14192B] hover:border-[#2D3562] dark:border-[#1D2742] dark:bg-[#0C1222]/95 dark:text-[#EEF2FF] dark:hover:border-[#A5B4FC]/70 dark:hover:bg-[#111930]"
+                      }`}
+                      style={{ "--panel-index": index }}
+                    >
+                      <span
+                        aria-hidden="true"
+                        className={`jewel-gradient pointer-events-none absolute inset-x-0 top-0 h-[2px] transition-opacity duration-200 ${
+                          isSelected ? "opacity-100" : "opacity-0 group-hover:opacity-100"
+                        }`}
+                      />
+                      <span className={`h-1.5 w-1.5 shrink-0 rounded-full ${dotColor}`} />
+                      <span className="truncate tracking-tight">{item}</span>
+                      <span
+                        aria-hidden="true"
+                        className="pointer-events-none absolute bottom-1.5 right-1.5 font-mono text-[10px] text-[#4A5470]/45 dark:text-[#96A3C2]/40"
+                      >
+                        /
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p className="sr-only">{site.marqueeItems.join(", ")}</p>
+    </div>
+  );
+}
 
 const HERO_TABS = {
   interface: {
@@ -44,21 +311,51 @@ const HERO_TABS = {
   },
 };
 
-const HERO_METRICS = [
-  { value: "3", label: "Featured engineering case studies" },
-  { value: "201 / 429", label: "Zod & Redis guarded contact API" },
-  { value: "4", label: "Core engineering & security disciplines" },
-  { value: "Next.js 16", label: "App Router & MongoDB stack" },
-];
-
-export default function Hero({ avatarUrl = null }) {
+export default function Hero({ avatarUrl = null, codeforces = null }) {
   const [activeTab, setActiveTab] = useState("interface");
   const [photoFailed, setPhotoFailed] = useState(false);
+  const [cfStats, setCfStats] = useState(codeforces);
   const current = HERO_TABS[activeTab];
 
   useEffect(() => {
     setPhotoFailed(false);
   }, [avatarUrl]);
+
+  useEffect(() => {
+    setCfStats(codeforces);
+  }, [codeforces]);
+
+  useEffect(() => {
+    if (cfStats?.solvedCount !== null && cfStats?.solvedCount !== undefined) {
+      return undefined;
+    }
+
+    let cancelled = false;
+    fetch("/api/codeforces")
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (!cancelled && data?.stats) {
+          setCfStats(data.stats);
+        }
+      })
+      .catch(() => {});
+
+    return () => {
+      cancelled = true;
+    };
+  }, [cfStats?.solvedCount]);
+
+  const cfProfileUrl = cfStats?.profileUrl || site.codeforces;
+  const metrics = [
+    { value: "3", label: "Featured engineering case studies" },
+    { value: "201 / 429", label: "Zod & Redis guarded contact API" },
+    {
+      value: cfStats?.solvedCount != null ? String(cfStats.solvedCount) : "—",
+      label: "Codeforces",
+      href: cfProfileUrl,
+    },
+    { value: "Next.js 16", label: "App Router & MongoDB stack" },
+  ];
 
   return (
     <section id="home" className="relative overflow-x-clip">
@@ -274,10 +571,22 @@ export default function Hero({ avatarUrl = null }) {
           transition={{ duration: 0.5, delay: 0.3, ease: settle }}
           className="mt-12 grid grid-cols-2 gap-8 border-t border-zinc-200 pt-8 dark:border-zinc-800 sm:mt-16 md:grid-cols-4"
         >
-          {HERO_METRICS.map((metric) => (
+          {metrics.map((metric) => (
             <div key={metric.label}>
               <div className="font-display text-2xl font-bold tabular-nums tracking-tight text-[#0B0D12] dark:text-[#F4F5F7] sm:text-3xl">
-                {metric.value}
+                {metric.href ? (
+                  <a
+                    href={metric.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-baseline gap-1.5 transition-colors hover:text-[#2D3562] dark:hover:text-[#A5B4FC]"
+                  >
+                    <span>{metric.value}</span>
+                    <ArrowUpRight className="h-4 w-4 shrink-0 text-zinc-400" aria-hidden="true" />
+                  </a>
+                ) : (
+                  metric.value
+                )}
               </div>
               <div className="mt-1 text-xs text-zinc-600 dark:text-zinc-400 sm:text-sm">
                 {metric.label}
@@ -287,24 +596,7 @@ export default function Hero({ avatarUrl = null }) {
         </motion.div>
       </div>
 
-      {/* Animated marquee divider ribbon */}
-      <div className="overflow-hidden border-y border-zinc-200 bg-white py-3.5 dark:border-zinc-800 dark:bg-[#0E1015]">
-        <div className="animate-marquee">
-          {[...site.marqueeItems, ...site.marqueeItems, ...site.marqueeItems, ...site.marqueeItems].map(
-            (item, index) => (
-              <span
-                key={`${item}-${index}`}
-                className="flex items-center whitespace-nowrap px-6 text-xs font-medium text-zinc-500 dark:text-zinc-400 sm:text-sm"
-              >
-                <span>{item}</span>
-                <span aria-hidden="true" className="ml-12 text-zinc-300 dark:text-zinc-700">
-                  /
-                </span>
-              </span>
-            )
-          )}
-        </div>
-      </div>
+      <InteractiveSkillsRing />
     </section>
   );
 }

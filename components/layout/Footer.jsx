@@ -71,6 +71,16 @@ export default function Footer({ contacts = null }) {
               GitHub
             </a>
           )}
+          {site.codeforces && (
+            <a
+              href={site.codeforces}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-zinc-600 transition-colors hover:text-[#0B0D12] dark:text-zinc-400 dark:hover:text-[#F4F5F7]"
+            >
+              Codeforces
+            </a>
+          )}
           {info.email && (
             <a
               href={`mailto:${info.email}`}

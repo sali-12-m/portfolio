@@ -1,12 +1,42 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import { motion } from "motion/react";
-import { Download } from "lucide-react";
+import { ArrowUpRight, Code2, Download } from "lucide-react";
 import { site } from "@/data/site";
 
 const settle = [0.16, 1, 0.3, 1];
 
-export default function About() {
+export default function About({ codeforces = null }) {
+  const [cfStats, setCfStats] = useState(codeforces);
+
+  useEffect(() => {
+    setCfStats(codeforces);
+  }, [codeforces]);
+
+  useEffect(() => {
+    if (cfStats?.solvedCount !== null && cfStats?.solvedCount !== undefined) {
+      return undefined;
+    }
+
+    let cancelled = false;
+    fetch("/api/codeforces")
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (!cancelled && data?.stats) {
+          setCfStats(data.stats);
+        }
+      })
+      .catch(() => {});
+
+    return () => {
+      cancelled = true;
+    };
+  }, [cfStats?.solvedCount]);
+
+  const cfHandle = cfStats?.handle || site.codeforcesHandle || "salimm";
+  const cfProfileUrl = cfStats?.profileUrl || site.codeforces;
+
   return (
     <section
       id="about"
@@ -48,6 +78,77 @@ export default function About() {
               {site.location}
             </span>
           </div>
+
+          {/* Live Codeforces competitive programming card */}
+          <a
+            href={cfProfileUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group mt-6 block rounded-xl border border-[#D5DCEB] bg-white p-4 transition-colors hover:border-[#2D3562] dark:border-[#1D2742] dark:bg-[#0C1222] dark:hover:border-[#A5B4FC]"
+          >
+            <div className="flex items-center justify-between gap-3">
+              <div className="flex items-center gap-2.5">
+                <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#ECEEF7] text-[#2D3562] dark:bg-[#1E2447] dark:text-[#A5B4FC]">
+                  <Code2 className="h-4 w-4" aria-hidden="true" />
+                </span>
+                <div>
+                  <div className="text-xs font-semibold text-[#14192B] dark:text-[#EEF2FF]">
+                    Codeforces
+                  </div>
+                  <div className="font-mono text-[11px] text-[#0D395C] dark:text-[#7CC4FA]">
+                    @{cfHandle}
+                  </div>
+                </div>
+              </div>
+
+              <ArrowUpRight
+                className="h-4 w-4 text-zinc-400 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#572153] dark:group-hover:text-[#E0A3D8]"
+                aria-hidden="true"
+              />
+            </div>
+
+            <div className="mt-4 grid grid-cols-3 gap-3 border-t border-[#D5DCEB]/70 pt-3 dark:border-[#1D2742]">
+              <div>
+                <div className="font-display text-xl font-bold tabular-nums text-[#14192B] dark:text-[#EEF2FF]">
+                  {cfStats?.solvedCount != null ? cfStats.solvedCount : "—"}
+                </div>
+                <div className="text-[11px] text-zinc-500 dark:text-zinc-400">
+                  {cfStats?.firstYear
+                    ? `Solved since ${cfStats.firstYear}`
+                    : "All-time solved"}
+                </div>
+              </div>
+              <div>
+                <div className="font-display text-xl font-bold tabular-nums text-[#14192B] dark:text-[#EEF2FF]">
+                  {cfStats?.rating != null ? cfStats.rating : "Unrated"}
+                </div>
+                <div className="text-[11px] text-zinc-500 dark:text-zinc-400">
+                  {cfStats?.rank ? cfStats.rank : "Current rating"}
+                </div>
+              </div>
+              <div>
+                <div className="font-display text-xl font-bold tabular-nums text-[#14192B] dark:text-[#EEF2FF]">
+                  {cfStats?.totalSubmissions != null ? cfStats.totalSubmissions : "—"}
+                </div>
+                <div className="text-[11px] text-zinc-500 dark:text-zinc-400">
+                  Total submissions
+                </div>
+              </div>
+            </div>
+
+            {cfStats?.topTags?.length > 0 && (
+              <div className="mt-3 flex flex-wrap gap-1.5">
+                {cfStats.topTags.map((tag) => (
+                  <span
+                    key={tag}
+                    className="rounded border border-[#D5DCEB] bg-[#F4F6FB] px-2 py-0.5 font-mono text-[10px] text-[#4A5470] dark:border-[#1D2742] dark:bg-[#050811] dark:text-[#96A3C2]"
+                  >
+                    {tag}
+                  </span>
+                ))}
+              </div>
+            )}
+          </a>
         </motion.div>
 
         <div className="divide-y divide-zinc-200 border-t border-zinc-200 dark:divide-zinc-800 dark:border-zinc-800 lg:col-span-7 lg:border-t-0">
