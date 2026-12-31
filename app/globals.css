@@ -128,84 +128,9 @@ html.dark .marquee-3d-panel {
     0 14px 30px -14px rgba(0, 0, 0, 0.8);
 }
 
-@keyframes orbFloatA {
-  0% {
-    transform: translate3d(0, 0, 0) scale(1);
-  }
-  50% {
-    transform: translate3d(110px, 75px, 0) scale(1.12);
-  }
-  100% {
-    transform: translate3d(-35px, 120px, 0) scale(0.95);
-  }
-}
-
-@keyframes orbFloatB {
-  0% {
-    transform: translate3d(0, 0, 0) scale(1);
-  }
-  50% {
-    transform: translate3d(-120px, 85px, 0) scale(1.1);
-  }
-  100% {
-    transform: translate3d(-50px, -65px, 0) scale(0.94);
-  }
-}
-
-@keyframes orbFloatC {
-  0% {
-    transform: translate3d(0, 0, 0) scale(1);
-  }
-  50% {
-    transform: translate3d(95px, -80px, 0) scale(1.12);
-  }
-  100% {
-    transform: translate3d(-65px, -35px, 0) scale(0.96);
-  }
-}
-
-@keyframes auroraSweep {
-  0% {
-    transform: translate3d(-8%, -6%, 0) rotate(-12deg) scale(1);
-  }
-  50% {
-    transform: translate3d(8%, 6%, 0) rotate(-6deg) scale(1.08);
-  }
-  100% {
-    transform: translate3d(-4%, 10%, 0) rotate(-15deg) scale(0.96);
-  }
-}
-
-.ambient-orb-a {
-  animation: orbFloatA 18s ease-in-out infinite alternate;
-  will-change: transform;
-}
-
-.ambient-orb-b {
-  animation: orbFloatB 22s ease-in-out infinite alternate;
-  will-change: transform;
-}
-
-.ambient-orb-c {
-  animation: orbFloatC 17s ease-in-out infinite alternate;
-  will-change: transform;
-}
-
-.ambient-aurora-sweep {
-  animation: auroraSweep 24s ease-in-out infinite alternate;
-  will-change: transform;
-}
-
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
-  }
-
-  .ambient-orb-a,
-  .ambient-orb-b,
-  .ambient-orb-c,
-  .ambient-aurora-sweep {
-    animation: none;
   }
 
   *,
