@@ -49,8 +49,8 @@
 }
 
 .marquee-3d-viewport {
-  --ring-r: 620px;
-  --ring-w: calc(var(--ring-r) * 0.24285);
+  --ring-r: 720px;
+  --ring-w: calc(var(--ring-r) * var(--ring-ratio, 0.24285));
   --panel-h: 46px;
   perspective: 1400px;
   perspective-origin: 50% 46%;
@@ -58,7 +58,7 @@
 
 @media (min-width: 640px) {
   .marquee-3d-viewport {
-    --ring-r: clamp(600px, 66vw, 760px);
+    --ring-r: clamp(680px, 68vw, 820px);
     --panel-h: 50px;
     perspective: 1800px;
     perspective-origin: 50% 45%;
@@ -67,7 +67,7 @@
 
 @media (min-width: 1024px) {
   .marquee-3d-viewport {
-    --ring-r: clamp(700px, 65vw, 1180px);
+    --ring-r: clamp(760px, 68vw, 1220px);
     --panel-h: 52px;
     perspective: 2000px;
     perspective-origin: 50% 45%;

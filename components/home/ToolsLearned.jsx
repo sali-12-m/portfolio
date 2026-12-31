@@ -111,6 +111,29 @@ const TOOL_FRAMES = [
         ),
       },
       {
+        id: "express",
+        name: "Express.js",
+        role: "Backend",
+        detail: "Minimal REST API routing, custom middleware pipelines, and server endpoints.",
+        svg: (
+          <svg viewBox="0 0 24 24" fill="none" className="h-5 w-5" aria-hidden="true">
+            <path
+              d="M4.2 12.2H10.6C10.6 9.8 9.2 8.2 7.3 8.2C5.2 8.2 3.8 9.9 3.8 12.2C3.8 14.6 5.3 16.2 7.5 16.2C9 16.2 10 15.5 10.4 14.6"
+              className="stroke-[#0B0D12] dark:stroke-[#F4F5F7]"
+              strokeWidth="1.75"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+            <path
+              d="M13.2 8.4L19.6 16M19.6 8.4L13.2 16"
+              className="stroke-[#0B0D12] dark:stroke-[#F4F5F7]"
+              strokeWidth="1.75"
+              strokeLinecap="round"
+            />
+          </svg>
+        ),
+      },
+      {
         id: "mongodb",
         name: "MongoDB",
         role: "NoSQL DB",
@@ -129,9 +152,9 @@ const TOOL_FRAMES = [
         detail: "Normalized 3NF database design, foreign keys, and multi-table queries.",
         svg: (
           <svg viewBox="0 0 24 24" fill="none" className="h-5 w-5" aria-hidden="true">
-            <ellipse cx="12" cy="6.5" rx="7.5" ry="3" fill="#336791" fillOpacity="0.18" stroke="#336791" className="dark:stroke-[#699ECE]" strokeWidth="1.6" />
-            <path d="M4.5 6.5V12C4.5 13.66 7.86 15 12 15C16.14 15 19.5 13.66 19.5 12V6.5" stroke="#336791" className="dark:stroke-[#699ECE]" strokeWidth="1.6" />
-            <path d="M4.5 12V17.5C4.5 19.16 7.86 20.5 12 20.5C16.14 20.5 19.5 19.16 19.5 17.5V12" stroke="#336791" className="dark:stroke-[#699ECE]" strokeWidth="1.6" />
+            <ellipse cx="12" cy="6.5" rx="7.5" ry="3" fill="#CC2927" fillOpacity="0.18" stroke="#CC2927" className="dark:stroke-[#F87171]" strokeWidth="1.6" />
+            <path d="M4.5 6.5V12C4.5 13.66 7.86 15 12 15C16.14 15 19.5 13.66 19.5 12V6.5" stroke="#CC2927" className="dark:stroke-[#F87171]" strokeWidth="1.6" />
+            <path d="M4.5 12V17.5C4.5 19.16 7.86 20.5 12 20.5C16.14 20.5 19.5 19.16 19.5 17.5V12" stroke="#CC2927" className="dark:stroke-[#F87171]" strokeWidth="1.6" />
           </svg>
         ),
       },
@@ -166,8 +189,11 @@ const TOOL_FRAMES = [
         detail: "Transactional inquiry delivery paired with MongoDB message auditing.",
         svg: (
           <svg viewBox="0 0 24 24" fill="none" className="h-5 w-5" aria-hidden="true">
-            <rect x="2.5" y="4.5" width="19" height="15" rx="3" fill="#1D4ED8" fillOpacity="0.14" stroke="#1D4ED8" className="dark:stroke-[#60A5FA]" strokeWidth="1.7" />
-            <path d="M3.5 6.5L12 13L20.5 6.5" stroke="#1D4ED8" className="dark:stroke-[#60A5FA]" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
+            <rect x="2.5" y="2.5" width="19" height="19" rx="5" className="fill-[#0B0D12] dark:fill-[#F4F5F7]" />
+            <path
+              d="M8.5 17V7H12.8C14.7 7 15.8 8 15.8 9.7C15.8 11.3 14.7 12.3 12.9 12.4L16 17H13.6L10.8 12.6H10.5V17H8.5ZM10.5 10.9H12.6C13.5 10.9 13.9 10.4 13.9 9.7C13.9 9 13.5 8.6 12.6 8.6H10.5V10.9Z"
+              className="fill-white dark:fill-[#0B0D12]"
+            />
           </svg>
         ),
       },
@@ -242,7 +268,74 @@ const TOOL_FRAMES = [
         detail: "Daily terminal-driven workflow alongside CTF and OSINT security practice.",
         svg: (
           <svg viewBox="0 0 24 24" fill="none" className="h-5 w-5" aria-hidden="true">
-            <path d="M4 17l6-5-6-5M12 19h8" className="stroke-[#0B0D12] dark:stroke-[#F4F5F7]" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+            <rect x="2" y="2" width="20" height="20" rx="5" fill="#2673DD" fillOpacity="0.14" stroke="#2673DD" className="dark:stroke-[#38BDF8]" strokeWidth="1.5" />
+            <path
+              d="M6.5 8.2C8.8 6.4 12.2 6.6 14.2 8.2C15.5 9.2 15.8 10.6 14.6 11.4C13.5 12.1 11.6 11.7 10.8 12.7C10.1 13.5 11.1 14.7 13.1 15.3C14.8 15.8 16.5 16.3 17.6 17.6C15.2 17.3 12.8 16.6 10.6 15.3C8.4 14 7.3 12.1 8.4 10.6C9.2 9.5 10.8 9.4 11.9 9.1C10.4 8.5 8.4 8.4 6.5 8.2Z"
+              fill="#2673DD"
+              className="dark:fill-[#38BDF8]"
+            />
+          </svg>
+        ),
+      },
+      {
+        id: "burpsuite",
+        name: "Burp Suite",
+        role: "Web Security",
+        detail: "Intercepting HTTP traffic, replaying requests with Repeater, and auditing web flaws.",
+        svg: (
+          <svg viewBox="0 0 24 24" fill="none" className="h-5 w-5" aria-hidden="true">
+            <rect x="2" y="2" width="20" height="20" rx="5" fill="#FF6633" />
+            <path
+              d="M12 4.5V7.4L7.4 11H12V13.1H16.6L12 16.7V19.5"
+              stroke="white"
+              strokeWidth="1.9"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
+        ),
+      },
+      {
+        id: "portswigger",
+        name: "PortSwigger",
+        role: "Web Sec Labs",
+        detail: "Web Security Academy labs practicing OWASP vulnerabilities, auth bypasses, and defenses.",
+        svg: (
+          <svg viewBox="0 0 24 24" fill="none" className="h-5 w-5" aria-hidden="true">
+            <circle cx="12" cy="12" r="9.5" fill="#FF6633" fillOpacity="0.14" stroke="#FF6633" strokeWidth="1.6" />
+            <path
+              d="M6.8 15.8V8.2H9.6C11 8.2 11.8 9 11.8 10.3C11.8 11.6 11 12.4 9.6 12.4H8.4V15.8H6.8ZM8.4 11H9.5C10.1 11 10.4 10.7 10.4 10.3C10.4 9.8 10.1 9.6 9.5 9.6H8.4V11Z"
+              fill="#FF6633"
+            />
+            <path
+              d="M17.2 9.6C16.7 9.3 16 9.2 15.5 9.2C14.7 9.2 14.3 9.5 14.3 10C14.3 11.2 17.5 11 17.5 13.5C17.5 15 16.4 15.9 14.7 15.9C13.8 15.9 13 15.6 12.5 15.2L13.1 14C13.6 14.3 14.2 14.5 14.8 14.5C15.5 14.5 15.9 14.2 15.9 13.7C15.9 12.4 12.7 12.7 12.7 10.2C12.7 8.9 13.7 8 15.4 8C16.2 8 17 8.2 17.6 8.5L17.2 9.6Z"
+              fill="#FF6633"
+            />
+          </svg>
+        ),
+      },
+      {
+        id: "htb",
+        name: "Hack The Box",
+        role: "CTF & Labs",
+        detail: "Hands-on offensive security labs covering enumeration, web exploits, and Linux priv-esc.",
+        svg: (
+          <svg viewBox="0 0 24 24" fill="none" className="h-5 w-5" aria-hidden="true">
+            <rect x="2" y="2" width="20" height="20" rx="5" fill="#141D2B" />
+            <path d="M12 5L18 8.5L12 12L6 8.5L12 5Z" fill="#9FEF00" fillOpacity="0.32" />
+            <path
+              d="M12 5L18 8.5V15.5L12 19L6 15.5V8.5L12 5Z"
+              stroke="#9FEF00"
+              strokeWidth="1.6"
+              strokeLinejoin="round"
+            />
+            <path
+              d="M6.4 8.7L12 12L17.6 8.7M12 12V18.6"
+              stroke="#9FEF00"
+              strokeWidth="1.6"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
           </svg>
         ),
       },
@@ -304,9 +397,14 @@ export default function ToolsLearned() {
     languages: "python",
     tooling: "kali",
   });
+  const [hoveredByFrame, setHoveredByFrame] = useState({});
 
   function handleSelect(frameId, toolId) {
     setSelectedByFrame((prev) => ({ ...prev, [frameId]: toolId }));
+  }
+
+  function handleHover(frameId, toolId) {
+    setHoveredByFrame((prev) => ({ ...prev, [frameId]: toolId }));
   }
 
   return (
@@ -330,14 +428,18 @@ export default function ToolsLearned() {
           </h2>
         </div>
         <p className="max-w-sm text-sm text-zinc-600 dark:text-zinc-400">
-          Select any tool inside a frame to see how I use it across projects and coursework.
+          Hover or select any tool inside a frame to see how I use it across projects and coursework.
         </p>
       </motion.div>
 
       <div className="grid grid-cols-1 gap-6 sm:gap-7 lg:grid-cols-2">
         {TOOL_FRAMES.map((frame, frameIdx) => {
+          const displayedId = hoveredByFrame[frame.id] ?? selectedByFrame[frame.id];
           const activeTool =
-            frame.tools.find((t) => t.id === selectedByFrame[frame.id]) ?? frame.tools[0];
+            frame.tools.find((t) => t.id === displayedId) ?? frame.tools[0];
+          const selectedToolId =
+            frame.tools.find((t) => t.id === selectedByFrame[frame.id])?.id ??
+            frame.tools[0].id;
 
           return (
             <motion.div
@@ -346,8 +448,14 @@ export default function ToolsLearned() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: "some" }}
               transition={{ duration: 0.48, delay: frameIdx * 0.06, ease: settle }}
-              className="flex flex-col justify-between gap-6 rounded-2xl border border-[#D5DCEB] bg-white p-6 dark:border-[#1D2742] dark:bg-[#0C1222] sm:p-7"
+              onMouseLeave={() => handleHover(frame.id, null)}
+              className="group/frame relative flex flex-col justify-between gap-6 overflow-hidden rounded-2xl border border-[#D5DCEB] bg-white p-6 transition-[border-color,box-shadow,transform] duration-200 hover:-translate-y-0.5 hover:border-[#2D3562]/60 hover:shadow-[0_16px_36px_-22px_rgba(45,53,98,0.28)] dark:border-[#1D2742] dark:bg-[#0C1222] dark:hover:border-[#A5B4FC]/50 dark:hover:shadow-[0_16px_36px_-22px_rgba(124,196,250,0.2)] sm:p-7"
             >
+              <span
+                aria-hidden="true"
+                className="jewel-gradient pointer-events-none absolute inset-x-0 top-0 h-[2px] opacity-0 transition-opacity duration-300 group-hover/frame:opacity-100"
+              />
+
               <div>
                 <div className="flex items-baseline justify-between gap-4 border-b border-[#D5DCEB] pb-4 dark:border-[#1D2742]">
                   <div>
@@ -367,28 +475,54 @@ export default function ToolsLearned() {
                 </div>
 
                 <div className="mt-5 grid grid-cols-2 gap-2.5 sm:grid-cols-3">
-                  {frame.tools.map((tool) => {
-                    const isActive = activeTool.id === tool.id;
+                  {frame.tools.map((tool, toolIdx) => {
+                    const isSelected = selectedToolId === tool.id;
+                    const isHighlighted = activeTool.id === tool.id;
                     return (
                       <motion.button
                         key={tool.id}
                         type="button"
-                        whileHover={{ y: -2 }}
-                        whileTap={{ scale: 0.98 }}
-                        transition={{ duration: 0.16, ease: settle }}
+                        initial={{ opacity: 0.85, y: 8 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        viewport={{ once: true, amount: "some" }}
+                        whileHover={{
+                          y: -4,
+                          scale: 1.02,
+                          transition: { type: "spring", stiffness: 440, damping: 24 },
+                        }}
+                        whileTap={{
+                          scale: 0.97,
+                          transition: { type: "spring", stiffness: 500, damping: 30 },
+                        }}
+                        transition={{
+                          duration: 0.3,
+                          delay: frameIdx * 0.04 + toolIdx * 0.025,
+                          ease: settle,
+                        }}
                         onClick={() => handleSelect(frame.id, tool.id)}
-                        aria-pressed={isActive}
-                        className={`group flex cursor-pointer items-center gap-3 rounded-xl p-3.5 text-left transition-colors duration-150 ${
-                          isActive
-                            ? "bg-[#ECEEF7] ring-1 ring-[#2D3562]/60 dark:bg-[#1E2447]/80 dark:ring-[#A5B4FC]/60"
-                            : "bg-[#F4F6FB] hover:bg-[#E6F0F7] dark:bg-[#050811] dark:hover:bg-[#0E2942]/60"
+                        onMouseEnter={() => handleHover(frame.id, tool.id)}
+                        onFocus={() => handleHover(frame.id, tool.id)}
+                        onBlur={() => handleHover(frame.id, null)}
+                        aria-pressed={isSelected}
+                        className={`group relative flex cursor-pointer items-center gap-3 overflow-hidden rounded-xl border p-3.5 text-left transition-[border-color,box-shadow,background-color] duration-150 ${
+                          isHighlighted
+                            ? "border-[#2D3562]/50 shadow-[0_10px_24px_-14px_rgba(45,53,98,0.35)] dark:border-[#A5B4FC]/50 dark:shadow-[0_10px_24px_-14px_rgba(124,196,250,0.28)]"
+                            : "border-transparent bg-[#F4F6FB] hover:border-[#2D3562]/30 hover:bg-[#E6F0F7] dark:bg-[#050811] dark:hover:border-[#7CC4FA]/30 dark:hover:bg-[#0E2942]/60"
                         }`}
                       >
-                        <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-white transition-transform duration-200 group-hover:scale-105 dark:bg-[#0B0D12]">
+                        {isHighlighted && (
+                          <motion.span
+                            layoutId={`tool-active-pill-${frame.id}`}
+                            transition={{ type: "spring", stiffness: 420, damping: 32 }}
+                            aria-hidden="true"
+                            className="absolute inset-0 rounded-xl bg-[#ECEEF7] dark:bg-[#1E2447]/85"
+                          />
+                        )}
+                        <div className="relative z-10 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-white transition-transform duration-200 group-hover:-rotate-3 group-hover:scale-110 dark:bg-[#0B0D12]">
                           {tool.svg}
                         </div>
-                        <div className="min-w-0">
-                          <div className="truncate text-xs font-semibold text-[#0B0D12] dark:text-[#F4F5F7] sm:text-[13px]">
+                        <div className="relative z-10 min-w-0">
+                          <div className="truncate text-xs font-semibold text-[#0B0D12] transition-colors group-hover:text-[#2D3562] dark:text-[#F4F5F7] dark:group-hover:text-[#A5B4FC] sm:text-[13px]">
                             {tool.name}
                           </div>
                           <div className="truncate text-[11px] text-zinc-500 dark:text-zinc-400">

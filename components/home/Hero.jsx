@@ -9,6 +9,7 @@ import { site } from "@/data/site";
 const settle = [0.16, 1, 0.3, 1];
 const RING_ITEMS = [...site.marqueeItems, ...site.marqueeItems];
 const PANEL_STEP = 360 / RING_ITEMS.length;
+const RING_WIDTH_RATIO = (2 * Math.sin(Math.PI / RING_ITEMS.length) * 1.007).toFixed(5);
 
 function shortestAngleDelta(current, target) {
   return (((target - current) % 360) + 540) % 360 - 180;
@@ -218,6 +219,7 @@ function InteractiveSkillsRing() {
             onWheel={handleWheel}
             onKeyDown={handleKeyDown}
             onDragStart={(event) => event.preventDefault()}
+            style={{ "--ring-ratio": RING_WIDTH_RATIO }}
             className="marquee-3d-viewport relative h-[236px] w-full cursor-grab select-none touch-pan-y overscroll-x-contain active:cursor-grabbing sm:h-[248px] lg:h-[290px]"
           >
             <div className="marquee-3d-stage">
