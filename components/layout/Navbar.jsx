@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion, useScroll, useSpring } from "motion/react";
-import { Menu, X } from "lucide-react";
+import { ArrowUpRight, Menu, X } from "lucide-react";
 import { site } from "@/data/site";
 import ThemeToggle from "./ThemeToggle";
 
@@ -44,7 +44,7 @@ export default function Navbar() {
 
   return (
     <header className="sticky top-0 z-50 border-b border-[#D5DCEB]/80 bg-[#F4F6FB]/90 backdrop-blur-md transition-colors duration-300 dark:border-[#1D2742]/80 dark:bg-[#050811]/90">
-      <div className="mx-auto flex h-16 max-w-[1200px] items-center justify-between gap-8 px-5 sm:px-8">
+      <div className="mx-auto flex h-16 max-w-[1200px] items-center justify-between gap-4 px-5 sm:px-8 lg:gap-8">
         <Link
           href="/"
           onClick={() => setOpen(false)}
@@ -55,7 +55,7 @@ export default function Navbar() {
 
         <nav
           aria-label="Primary navigation"
-          className="hidden items-center gap-7 text-sm font-medium text-[#4A5470] dark:text-[#96A3C2] md:flex"
+          className="hidden items-center gap-5 text-sm font-medium text-[#4A5470] dark:text-[#96A3C2] md:flex lg:gap-7"
         >
           {navLinks.map((link) => {
             const active = isActive(link.href);
@@ -88,10 +88,17 @@ export default function Navbar() {
             <ThemeToggle />
             <a
               href="/api/cv"
-              className="inline-flex shrink-0 items-center justify-center whitespace-nowrap rounded-lg bg-[#2D3562] px-4 py-2 text-xs font-semibold text-white transition-colors duration-200 hover:bg-[#572153] dark:hover:bg-[#36407A]"
+              className="inline-flex shrink-0 items-center justify-center whitespace-nowrap rounded-lg border border-[#D5DCEB] bg-white px-3.5 py-2 text-xs font-semibold text-[#14192B] transition-colors duration-200 hover:border-[#2D3562] hover:text-[#2D3562] dark:border-[#1D2742] dark:bg-[#0C1222] dark:text-[#EEF2FF] dark:hover:border-[#A5B4FC] dark:hover:text-[#A5B4FC]"
             >
               Download CV
             </a>
+            <Link
+              href="/#contact"
+              className="inline-flex shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-lg bg-[#2D3562] px-4 py-2 text-xs font-semibold text-white transition-colors duration-200 hover:bg-[#572153] dark:hover:bg-[#36407A]"
+            >
+              <span>Let&apos;s talk</span>
+              <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+            </Link>
           </div>
 
           <button
@@ -134,11 +141,19 @@ export default function Navbar() {
                 </Link>
               ))}
             </nav>
-            <div className="mt-4 flex items-center gap-3">
+            <div className="mt-4 flex flex-wrap items-center gap-3">
+              <Link
+                href="/#contact"
+                onClick={() => setOpen(false)}
+                className="inline-flex flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-lg bg-[#2D3562] px-4 py-2.5 text-center text-sm font-semibold text-white"
+              >
+                <span>Let&apos;s talk</span>
+                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
               <a
                 href="/api/cv"
                 onClick={() => setOpen(false)}
-                className="flex-1 rounded-lg bg-[#0B0D12] px-4 py-2.5 text-center text-sm font-semibold text-white dark:bg-[#F4F5F7] dark:text-[#0B0D12]"
+                className="flex-1 whitespace-nowrap rounded-lg border border-zinc-300 bg-white px-4 py-2.5 text-center text-sm font-semibold text-[#0B0D12] dark:border-zinc-700 dark:bg-zinc-900 dark:text-[#F4F5F7]"
               >
                 Download CV
               </a>
