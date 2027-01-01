@@ -6,6 +6,8 @@ const ContactInfoSchema = new mongoose.Schema({
   phone: { type: String, default: "", trim: true, maxlength: 40 },
   whatsapp: { type: String, default: "", trim: true, maxlength: 40 },
   whatsappUrl: { type: String, default: "", trim: true, maxlength: 300 },
+  telegram: { type: String, default: "", trim: true, maxlength: 60 },
+  telegramUrl: { type: String, default: "", trim: true, maxlength: 300 },
   github: { type: String, default: "", trim: true, maxlength: 300 },
   linkedin: { type: String, default: "", trim: true, maxlength: 300 },
   location: { type: String, default: "", trim: true, maxlength: 120 },

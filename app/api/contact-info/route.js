@@ -45,6 +45,8 @@ export async function PUT(request) {
           phone: parsed.data.phone,
           whatsapp: parsed.data.whatsapp,
           whatsappUrl: parsed.data.whatsappUrl || "",
+          telegram: parsed.data.telegram,
+          telegramUrl: parsed.data.telegramUrl || "",
           github: parsed.data.github || "",
           linkedin: parsed.data.linkedin || "",
           location: parsed.data.location,

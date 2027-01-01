@@ -11,6 +11,8 @@ export default function ContactInfoForm({ initialContacts }) {
     phone: initialContacts?.phone || "",
     whatsapp: initialContacts?.whatsappDisplay || "",
     whatsappUrl: initialContacts?.whatsappUrl || "",
+    telegram: initialContacts?.telegramDisplay || "",
+    telegramUrl: initialContacts?.telegramUrl || "",
     github: initialContacts?.github || "",
     linkedin: initialContacts?.linkedin || "",
     location: initialContacts?.location || "",
@@ -38,6 +40,8 @@ export default function ContactInfoForm({ initialContacts }) {
           phone: form.phone.trim(),
           whatsapp: form.whatsapp.trim(),
           whatsappUrl: form.whatsappUrl.trim(),
+          telegram: form.telegram.trim(),
+          telegramUrl: form.telegramUrl.trim(),
           github: form.github.trim(),
           linkedin: form.linkedin.trim(),
           location: form.location.trim(),
@@ -55,6 +59,8 @@ export default function ContactInfoForm({ initialContacts }) {
         phone: data.contacts.phone || "",
         whatsapp: data.contacts.whatsappDisplay || "",
         whatsappUrl: data.contacts.whatsappUrl || "",
+        telegram: data.contacts.telegramDisplay || "",
+        telegramUrl: data.contacts.telegramUrl || "",
         github: data.contacts.github || "",
         linkedin: data.contacts.linkedin || "",
         location: data.contacts.location || "",
@@ -136,6 +142,38 @@ export default function ContactInfoForm({ initialContacts }) {
             value={form.whatsappUrl}
             onChange={(e) => updateField("whatsappUrl", e.target.value)}
             placeholder="https://wa.me/251974185463"
+            className={`${inputClass} font-mono`}
+          />
+        </div>
+      </div>
+
+      <div className="grid gap-5 sm:grid-cols-2">
+        <div>
+          <label htmlFor="telegram" className="block text-sm font-medium text-slate-900 dark:text-slate-100">
+            Telegram handle
+          </label>
+          <input
+            id="telegram"
+            type="text"
+            maxLength={60}
+            value={form.telegram}
+            onChange={(e) => updateField("telegram", e.target.value)}
+            placeholder="@Sa_lim_moh"
+            className={`${inputClass} font-mono`}
+          />
+        </div>
+
+        <div>
+          <label htmlFor="telegramUrl" className="block text-sm font-medium text-slate-900 dark:text-slate-100">
+            Telegram link (optional override)
+          </label>
+          <input
+            id="telegramUrl"
+            type="text"
+            maxLength={300}
+            value={form.telegramUrl}
+            onChange={(e) => updateField("telegramUrl", e.target.value)}
+            placeholder="https://t.me/Sa_lim_moh"
             className={`${inputClass} font-mono`}
           />
         </div>

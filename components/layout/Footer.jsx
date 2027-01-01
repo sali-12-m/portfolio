@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Code2, Mail, Phone } from "lucide-react";
+import { Mail, Phone } from "lucide-react";
 import { site } from "@/data/site";
 import ThemeToggle from "./ThemeToggle";
 
@@ -81,17 +81,6 @@ export default function Footer({ contacts = null }) {
               <span>GitHub</span>
             </a>
           )}
-          {site.codeforces && (
-            <a
-              href={site.codeforces}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 text-zinc-600 transition-colors hover:text-[#0B0D12] dark:text-zinc-400 dark:hover:text-[#F4F5F7]"
-            >
-              <Code2 className="h-4 w-4 shrink-0 text-[#0D395C] dark:text-[#7CC4FA]" aria-hidden="true" />
-              <span>Codeforces</span>
-            </a>
-          )}
           {info.email && (
             <a
               href={`mailto:${info.email}`}
@@ -128,6 +117,23 @@ export default function Footer({ contacts = null }) {
                 />
               </svg>
               <span>WhatsApp</span>
+            </a>
+          )}
+          {info.telegramUrl && (
+            <a
+              href={info.telegramUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 text-zinc-600 transition-colors hover:text-[#0B0D12] dark:text-zinc-400 dark:hover:text-[#F4F5F7]"
+            >
+              <svg viewBox="0 0 24 24" fill="none" className="h-4 w-4 shrink-0" aria-hidden="true">
+                <circle cx="12" cy="12" r="9.5" fill="#229ED9" />
+                <path
+                  d="M16.9 7.6L6.4 11.7C5.7 12 5.7 12.4 6.3 12.6L9 13.4L15.2 9.5C15.5 9.3 15.8 9.4 15.5 9.7L10.5 14.2L10.3 17C10.6 17 10.7 16.9 10.9 16.7L12.3 15.3L15.1 17.4C15.6 17.7 16 17.5 16.1 16.9L17.9 8.5C18.1 7.7 17.6 7.3 16.9 7.6Z"
+                  fill="white"
+                />
+              </svg>
+              <span>Telegram</span>
             </a>
           )}
         </div>

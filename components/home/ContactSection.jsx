@@ -121,7 +121,7 @@ export default function ContactSection({ mode = "home", contacts = null }) {
               )}
             </div>
 
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               {info.whatsappUrl && (
                 <motion.a
                   whileHover={{ y: -2 }}
@@ -150,6 +150,36 @@ export default function ContactSection({ mode = "home", contacts = null }) {
                     </div>
                     <div className="truncate font-mono text-[11px] tabular-nums text-zinc-500 dark:text-zinc-400">
                       {info.whatsappDisplay}
+                    </div>
+                  </div>
+                </motion.a>
+              )}
+
+              {info.telegramUrl && (
+                <motion.a
+                  whileHover={{ y: -2 }}
+                  transition={{ duration: 0.16, ease: [0.16, 1, 0.3, 1] }}
+                  href={info.telegramUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group flex items-center gap-3 rounded-xl border border-[#D5DCEB] bg-white p-3.5 transition-colors hover:border-[#2D3562] dark:border-[#1D2742] dark:bg-[#0C1222] dark:hover:border-[#A5B4FC]"
+                >
+                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#FAFAFB] transition-transform duration-200 group-hover:scale-105 dark:bg-[#14171F]">
+                    <svg viewBox="0 0 24 24" fill="none" className="h-5 w-5" aria-hidden="true">
+                      <circle cx="12" cy="12" r="9.5" fill="#229ED9" />
+                      <path
+                        d="M16.9 7.6L6.4 11.7C5.7 12 5.7 12.4 6.3 12.6L9 13.4L15.2 9.5C15.5 9.3 15.8 9.4 15.5 9.7L10.5 14.2L10.3 17C10.6 17 10.7 16.9 10.9 16.7L12.3 15.3L15.1 17.4C15.6 17.7 16 17.5 16.1 16.9L17.9 8.5C18.1 7.7 17.6 7.3 16.9 7.6Z"
+                        fill="white"
+                      />
+                    </svg>
+                  </div>
+                  <div className="min-w-0">
+                    <div className="flex items-center gap-1 text-xs font-semibold text-[#14192B] dark:text-[#EEF2FF]">
+                      <span>Telegram</span>
+                      <ArrowUpRight className="h-3 w-3 text-zinc-400 opacity-0 transition-opacity group-hover:opacity-100" aria-hidden="true" />
+                    </div>
+                    <div className="truncate font-mono text-[11px] text-zinc-500 dark:text-zinc-400">
+                      {info.telegramDisplay || "@Sa_lim_moh"}
                     </div>
                   </div>
                 </motion.a>

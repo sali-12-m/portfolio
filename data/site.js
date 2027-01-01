@@ -16,6 +16,8 @@ export const site = {
   phoneHref: "tel:0990246504",
   whatsappDisplay: "0974185463",
   whatsappUrl: "https://wa.me/251974185463",
+  telegramDisplay: "@Sa_lim_moh",
+  telegramUrl: "https://t.me/Sa_lim_moh",
   linkedin: "https://www.linkedin.com/in/salim-mohammed-a4a159377/",
   github: "https://github.com/sali-12-m",
   codeforcesHandle: "salimm",

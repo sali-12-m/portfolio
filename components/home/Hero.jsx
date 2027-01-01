@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { motion } from "motion/react";
-import { ArrowDownRight, ArrowUpRight, Layers, ShieldCheck } from "lucide-react";
+import { ArrowDownRight, ArrowUpRight } from "lucide-react";
 import { site } from "@/data/site";
 
 const settle = [0.16, 1, 0.3, 1];
@@ -277,47 +277,9 @@ function InteractiveSkillsRing() {
   );
 }
 
-const HERO_TABS = {
-  interface: {
-    label: "NCC_WEB · App Router",
-    meta: "Web Application · Next.js",
-    title: "Modular Component Architecture",
-    note: "Clean App Router structure built with React, JavaScript, HTML5, and CSS3.",
-    rows: [
-      { left: "app/layout.js", right: "SSR + Metadata", tag: "Core" },
-      { left: "components/*", right: "Modular UI", tag: "React" },
-      { left: "Lulu Health BS5", right: "Responsive Grid", tag: "HTML/CSS" },
-    ],
-  },
-  security: {
-    label: "POST /api/contact",
-    meta: "Backend & Security · Zod + Redis",
-    title: "Hardened Contact Pipeline",
-    note: "Rate-limited, Zod-validated endpoint backed by MongoDB persistence and Resend.",
-    rows: [
-      { left: "valid_payload", right: "201 Created", tag: "MongoDB" },
-      { left: "invalid_schema", right: "400 Bad Request", tag: "Zod" },
-      { left: "rate_limit_hit", right: "429 Limited", tag: "Upstash" },
-    ],
-  },
-  systems: {
-    label: "Databases & Linux",
-    meta: "Coursework & Lab · SQL + Python",
-    title: "Systems & Data Foundations",
-    note: "Normalized 3NF Microsoft SQL Server schemas, Java JDBC, Python, and Kali Linux.",
-    rows: [
-      { left: "Microsoft SQL Server", right: "3NF Relational", tag: "T-SQL" },
-      { left: "Java JDBC", right: "PreparedStmt", tag: "Core" },
-      { left: "Python & Kali Linux", right: "CLI / CTF", tag: "Practice" },
-    ],
-  },
-};
-
 export default function Hero({ avatarUrl = null, codeforces = null }) {
-  const [activeTab, setActiveTab] = useState("interface");
   const [photoFailed, setPhotoFailed] = useState(false);
   const [cfStats, setCfStats] = useState(codeforces);
-  const current = HERO_TABS[activeTab];
 
   useEffect(() => {
     setPhotoFailed(false);
@@ -362,59 +324,69 @@ export default function Hero({ avatarUrl = null, codeforces = null }) {
   return (
     <section id="home" className="relative overflow-x-clip">
       <div className="mx-auto max-w-[1200px] px-5 pb-12 pt-10 sm:px-8 sm:pb-16 sm:pt-14">
-        <div className="grid grid-cols-1 items-stretch gap-10 lg:grid-cols-12 lg:gap-12">
-          {/* Left column: portrait monogram, identity, editorial headline, CTAs */}
-          <div className="flex flex-col justify-between py-2 lg:col-span-7">
-            <div>
-              <motion.div
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.4, ease: settle }}
-                className="mb-8 flex flex-wrap items-center justify-between gap-4 border-b border-zinc-200 pb-6 dark:border-zinc-800"
-              >
-                <div className="flex items-center gap-2 text-xs text-[#4A5470] dark:text-[#96A3C2]">
-                  <span>{site.location}</span>
-                  <span aria-hidden="true">&middot;</span>
-                  <span className="font-medium text-[#2D3562] dark:text-[#A5B4FC]">
-                    Available for internships &amp; projects
+        <motion.div
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.4, ease: settle }}
+          className="mb-10 flex flex-wrap items-center justify-between gap-4 border-b border-zinc-200 pb-6 dark:border-zinc-800"
+        >
+          <div className="flex items-center gap-2 text-xs text-[#4A5470] dark:text-[#96A3C2]">
+            <span className="relative flex h-2.5 w-2.5 shrink-0" aria-hidden="true">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
+              <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-500" />
+            </span>
+            <span>{site.location}</span>
+            <span aria-hidden="true">&middot;</span>
+            <span className="font-medium text-[#2D3562] dark:text-[#A5B4FC]">
+              Available for internships &amp; projects
+            </span>
+          </div>
+          <span className="font-mono text-xs text-[#0D395C] dark:text-[#7CC4FA]">
+            AI &middot; Full-Stack &middot; Security
+          </span>
+        </motion.div>
+
+        <div className="grid grid-cols-1 items-center gap-14 lg:grid-cols-[auto_minmax(0,1fr)] lg:gap-28 xl:gap-36">
+          {/* Left column: portrait side-by-side with intro */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.96, y: 16 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.08, ease: settle }}
+            className="flex justify-center lg:justify-start"
+          >
+            <div className="relative h-56 w-56 shrink-0 overflow-hidden rounded-full border border-[#D5DCEB] bg-white ring-1 ring-[#2D3562]/25 ring-offset-8 ring-offset-[#F4F6FB] dark:border-[#1D2742] dark:bg-[#0C1222] dark:ring-[#A5B4FC]/25 dark:ring-offset-[#050811] sm:h-72 sm:w-72 lg:h-[280px] lg:w-[280px] xl:h-[300px] xl:w-[300px]">
+              {avatarUrl && !photoFailed ? (
+                <img
+                  src={avatarUrl}
+                  alt={`Portrait of ${site.name}`}
+                  onError={() => setPhotoFailed(true)}
+                  className="h-full w-full object-cover object-top"
+                />
+              ) : (
+                <div className="bg-subtle-grid flex h-full w-full select-none flex-col items-center justify-center text-center">
+                  <span className="font-display text-6xl font-bold tracking-tight text-[#2D3562] dark:text-[#EEF2FF] sm:text-7xl">
+                    {site.shortName}
                   </span>
                 </div>
-                <span className="font-mono text-xs text-[#0D395C] dark:text-[#7CC4FA]">
-                  AI &middot; Full-Stack &middot; Security
-                </span>
-              </motion.div>
+              )}
+            </div>
+          </motion.div>
 
+          {/* Right column: identity, editorial headline, pitch, CTAs */}
+          <div className="flex flex-col justify-between py-2">
+            <div>
               <motion.div
                 initial={{ opacity: 0, y: 14 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.48, delay: 0.04, ease: settle }}
-                className="mb-8 flex flex-col gap-6 sm:flex-row sm:items-center sm:gap-7"
+                className="mb-6"
               >
-                <div className="relative h-36 w-36 shrink-0 overflow-hidden rounded-full border border-[#D5DCEB] bg-white ring-1 ring-[#2D3562]/25 ring-offset-4 ring-offset-[#F4F6FB] dark:border-[#1D2742] dark:bg-[#0C1222] dark:ring-[#A5B4FC]/25 dark:ring-offset-[#050811] sm:h-48 sm:w-48 md:h-52 md:w-52">
-                  {avatarUrl && !photoFailed ? (
-                    <img
-                      src={avatarUrl}
-                      alt={`Portrait of ${site.name}`}
-                      onError={() => setPhotoFailed(true)}
-                      className="h-full w-full object-cover object-top"
-                    />
-                  ) : (
-                    <div className="bg-subtle-grid flex h-full w-full select-none flex-col items-center justify-center text-center">
-                      <span className="font-display text-4xl font-bold tracking-tight text-[#2D3562] dark:text-[#EEF2FF] sm:text-5xl md:text-6xl">
-                        {site.shortName}
-                      </span>
-                    </div>
-                  )}
+                <div className="font-display text-2xl font-bold tracking-tight text-[#14192B] dark:text-[#EEF2FF] sm:text-3xl">
+                  {site.name}
                 </div>
-
-                <div className="min-w-0">
-                  <div className="font-display text-2xl font-bold tracking-tight text-[#14192B] dark:text-[#EEF2FF] sm:text-3xl">
-                    {site.name}
-                  </div>
-                  <p className="mt-1 text-sm font-medium text-[#0D395C] dark:text-[#7CC4FA] sm:text-base">
-                    {site.role}
-                  </p>
-                </div>
+                <p className="mt-1.5 text-sm font-medium text-[#0D395C] dark:text-[#7CC4FA] sm:text-base">
+                  {site.role}
+                </p>
               </motion.div>
 
               <motion.h1
@@ -462,108 +434,6 @@ export default function Hero({ avatarUrl = null, codeforces = null }) {
               </Link>
             </motion.div>
           </div>
-
-          {/* Right column: matching-height interactive engineering preview */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.98, y: 16 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.14, ease: settle }}
-            className="lg:col-span-5"
-          >
-            <div className="relative flex h-full min-h-[400px] flex-col justify-between overflow-hidden rounded-2xl border border-[#D5DCEB] bg-white p-6 dark:border-[#1D2742] dark:bg-[#0C1222] sm:p-8 lg:min-h-full">
-              <div className="jewel-gradient absolute inset-x-0 top-0 h-[3px]" aria-hidden="true" />
-              <div className="bg-subtle-grid pointer-events-none absolute inset-0 opacity-55" />
-
-              <div className="relative z-10 flex items-center justify-between gap-4 border-b border-zinc-200 pb-4 dark:border-zinc-800">
-                <div className="flex items-center gap-2 text-xs text-zinc-500 dark:text-zinc-400">
-                  <Layers className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span className="whitespace-nowrap font-mono">Engineering preview</span>
-                </div>
-                <div className="flex items-center gap-1 rounded-lg bg-zinc-100 p-1 dark:bg-zinc-900">
-                  {["interface", "security", "systems"].map((tab) => (
-                    <button
-                      key={tab}
-                      type="button"
-                      onClick={() => setActiveTab(tab)}
-                      className={`relative shrink-0 cursor-pointer whitespace-nowrap rounded-md px-2.5 py-1 text-xs font-medium capitalize transition-colors ${
-                        activeTab === tab
-                          ? "text-[#0B0D12] dark:text-[#F4F5F7]"
-                          : "text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-200"
-                      }`}
-                    >
-                      {activeTab === tab && (
-                        <motion.span
-                          layoutId="hero-layer-pill"
-                          transition={{ type: "spring", stiffness: 460, damping: 34 }}
-                          className="shadow-xs absolute inset-0 rounded-md bg-white dark:bg-zinc-800"
-                        />
-                      )}
-                      <span className="relative z-10">{tab}</span>
-                    </button>
-                  ))}
-                </div>
-              </div>
-
-              <div className="relative z-10 my-6 flex flex-1 flex-col justify-center">
-                <motion.div
-                  key={activeTab}
-                  initial={{ opacity: 0, y: 12 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.28, ease: settle }}
-                  className="overflow-hidden rounded-xl border border-zinc-200 bg-[#F1F3F7] p-5 dark:border-zinc-800 dark:bg-[#12151C]"
-                >
-                  <div className="flex items-center justify-between border-b border-zinc-200/80 pb-3 font-mono text-[11px] text-zinc-500 dark:border-zinc-800 dark:text-zinc-400">
-                    <span>{current.label}</span>
-                    <span className="inline-flex items-center gap-1 text-[#0D395C] dark:text-[#7CC4FA]">
-                      <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
-                      Verified
-                    </span>
-                  </div>
-
-                  <div className="mt-4 space-y-2.5">
-                    {current.rows.map((row) => (
-                      <div
-                        key={row.left}
-                        className="flex items-center justify-between gap-3 rounded-lg border border-[#D5DCEB]/80 bg-white px-3.5 py-2.5 text-xs dark:border-[#1D2742] dark:bg-[#050811]"
-                      >
-                        <span className="truncate font-mono text-[#14192B] dark:text-[#EEF2FF]">
-                          {row.left}
-                        </span>
-                        <div className="flex shrink-0 items-center gap-2 font-mono text-[11px]">
-                          <span className="text-[#4A5470] dark:text-[#96A3C2]">{row.right}</span>
-                          <span className="rounded bg-[#ECEEF7] px-1.5 py-0.5 text-[#2D3562] dark:bg-[#1E2447] dark:text-[#A5B4FC]">
-                            {row.tag}
-                          </span>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                </motion.div>
-              </div>
-
-              <div className="relative z-10 flex items-end justify-between gap-4 border-t border-zinc-200 pt-4 dark:border-zinc-800">
-                <div className="min-w-0">
-                  <div className="mb-1 text-xs text-zinc-500 dark:text-zinc-400">
-                    {current.meta}
-                  </div>
-                  <h3 className="truncate font-display text-base font-semibold text-[#0B0D12] dark:text-[#F4F5F7]">
-                    {current.title}
-                  </h3>
-                  <p className="mt-1 line-clamp-2 max-w-sm text-xs text-zinc-600 dark:text-zinc-400">
-                    {current.note}
-                  </p>
-                </div>
-
-                <Link
-                  href="/projects"
-                  className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap text-xs font-medium text-[#572153] underline-offset-4 hover:underline dark:text-[#E0A3D8]"
-                >
-                  <span>Inspect studies</span>
-                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                </Link>
-              </div>
-            </div>
-          </motion.div>
         </div>
 
         {/* 4-column metrics strip */}

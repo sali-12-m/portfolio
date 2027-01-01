@@ -74,8 +74,12 @@ export default function About({ codeforces = null }) {
               <Download className="h-4 w-4" aria-hidden="true" />
               <span>Download CV</span>
             </a>
-            <span className="text-xs text-zinc-500 dark:text-zinc-400">
-              {site.location}
+            <span className="inline-flex items-center gap-2 text-xs text-zinc-500 dark:text-zinc-400">
+              <span className="relative flex h-2 w-2 shrink-0" aria-hidden="true">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
+              </span>
+              <span>{site.location}</span>
             </span>
           </div>
 
