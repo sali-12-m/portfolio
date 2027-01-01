@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import Link from "next/link";
 import { AnimatePresence, motion } from "motion/react";
 import { Check, Copy, Terminal, X } from "lucide-react";
@@ -33,8 +34,22 @@ function suggestClosest(cmd) {
 }
 
 export default function DeveloperTerminal({ open, onClose, contacts = null }) {
+  const [mounted, setMounted] = useState(false);
   const [input, setInput] = useState("");
   const [lines, setLines] = useState(makeIntroLines);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  useEffect(() => {
+    if (!open) return undefined;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = prevOverflow;
+    };
+  }, [open]);
   const [history, setHistory] = useState([]);
   const [historyIndex, setHistoryIndex] = useState(-1);
   const [copied, setCopied] = useState(false);
@@ -391,7 +406,9 @@ export default function DeveloperTerminal({ open, onClose, contacts = null }) {
     }
   }
 
-  return (
+  if (!mounted) return null;
+
+  return createPortal(
     <AnimatePresence>
       {open && (
         <motion.div
@@ -400,7 +417,7 @@ export default function DeveloperTerminal({ open, onClose, contacts = null }) {
           exit={{ opacity: 0 }}
           transition={{ duration: 0.16 }}
           onClick={onClose}
-          className="fixed inset-0 z-[90] flex items-center justify-center bg-black/55 p-4 backdrop-blur-sm"
+          className="fixed inset-0 z-[90] flex items-center justify-center overflow-y-auto bg-black/55 p-4 backdrop-blur-sm sm:p-6"
           role="dialog"
           aria-modal="true"
           aria-label="Interactive developer terminal"
@@ -411,7 +428,7 @@ export default function DeveloperTerminal({ open, onClose, contacts = null }) {
             exit={{ opacity: 0, scale: 0.96, y: 12 }}
             transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
             onClick={(e) => e.stopPropagation()}
-            className="flex max-h-[82vh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl border border-[#1D2742] bg-[#050811] text-[#EEF2FF] shadow-2xl"
+            className="flex max-h-[min(80vh,620px)] w-full max-w-2xl flex-col overflow-hidden rounded-2xl border border-[#1D2742] bg-[#050811] text-[#EEF2FF] shadow-2xl"
           >
             <div className="flex items-center justify-between border-b border-[#1D2742] bg-[#0C1222] px-4 py-3">
               <div className="flex items-center gap-3">
@@ -586,6 +603,7 @@ export default function DeveloperTerminal({ open, onClose, contacts = null }) {
           </motion.div>
         </motion.div>
       )}
-    </AnimatePresence>
+    </AnimatePresence>,
+    document.body
   );
 }
