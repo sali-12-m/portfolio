@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { motion } from "motion/react";
 import { ArrowUpRight, Code2, Download } from "lucide-react";
+import Magnetic from "@/components/ui/Magnetic";
 import { site } from "@/data/site";
 
 const settle = [0.16, 1, 0.3, 1];
@@ -67,13 +68,18 @@ export default function About({ codeforces = null }) {
           </div>
 
           <div className="mt-8 flex flex-wrap items-center gap-6 border-t border-zinc-200 pt-6 dark:border-zinc-800">
-            <a
-              href="/api/cv"
-              className="inline-flex items-center gap-2 whitespace-nowrap rounded-lg bg-[#2D3562] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#572153] dark:hover:bg-[#36407A]"
-            >
-              <Download className="h-4 w-4" aria-hidden="true" />
-              <span>Download CV</span>
-            </a>
+            <Magnetic>
+              <a
+                href="/api/cv"
+                className="group inline-flex items-center gap-2 whitespace-nowrap rounded-lg bg-[#2D3562] px-5 py-2.5 text-sm font-semibold text-white transition-all duration-200 hover:bg-[#572153] hover:shadow-[0_12px_26px_-10px_rgba(87,33,83,0.5)] dark:hover:bg-[#36407A]"
+              >
+                <Download
+                  className="h-4 w-4 transition-transform duration-200 group-hover:translate-y-0.5"
+                  aria-hidden="true"
+                />
+                <span>Download CV</span>
+              </a>
+            </Magnetic>
             <span className="inline-flex items-center gap-2 text-xs text-zinc-500 dark:text-zinc-400">
               <span className="relative flex h-2 w-2 shrink-0" aria-hidden="true">
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
@@ -163,7 +169,7 @@ export default function About({ codeforces = null }) {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: "some" }}
               transition={{ duration: 0.45, delay: index * 0.06, ease: settle }}
-              className="grid grid-cols-1 items-baseline gap-3 py-6 first:pt-6 last:pb-0 sm:grid-cols-12 sm:gap-6 lg:first:pt-0"
+              className="group grid grid-cols-1 items-baseline gap-3 rounded-xl px-3 py-6 transition-colors first:pt-6 last:pb-0 hover:bg-white/75 dark:hover:bg-[#0C1222]/65 sm:grid-cols-12 sm:gap-6 lg:first:pt-4"
             >
               <div className="sm:col-span-5">
                 <h3 className="font-display text-lg font-semibold text-[#0B0D12] dark:text-[#F4F5F7]">

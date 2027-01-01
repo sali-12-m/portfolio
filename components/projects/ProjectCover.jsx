@@ -20,14 +20,27 @@ export default function ProjectCover({
   if (src && !failed) {
     return (
       <div
-        className={`relative h-full min-h-[220px] w-full overflow-hidden bg-zinc-100 dark:bg-zinc-900 ${className}`}
+        className={`relative flex h-full min-h-[220px] w-full flex-col overflow-hidden bg-[#ECEEF7] dark:bg-[#080D1A] ${className}`}
       >
-        <img
-          src={src}
-          alt={alt}
-          onError={() => setFailed(true)}
-          className="h-full w-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03]"
-        />
+        <div className="flex shrink-0 items-center justify-between border-b border-[#D5DCEB]/80 bg-white/90 px-3.5 py-2 dark:border-[#1D2742] dark:bg-[#0C1222]/90">
+          <div className="flex items-center gap-1.5" aria-hidden="true">
+            <span className="h-2 w-2 rounded-full bg-rose-400/80" />
+            <span className="h-2 w-2 rounded-full bg-amber-400/80" />
+            <span className="h-2 w-2 rounded-full bg-emerald-400/80" />
+          </div>
+          <span className="truncate rounded bg-[#F4F6FB] px-2.5 py-0.5 font-mono text-[10px] text-[#4A5470] dark:bg-[#050811] dark:text-[#96A3C2]">
+            {slug ? `/projects/${slug}` : category}
+          </span>
+          <span className="font-mono text-[10px] text-zinc-400">{category}</span>
+        </div>
+        <div className="relative flex-1 overflow-hidden bg-zinc-100 dark:bg-zinc-900">
+          <img
+            src={src}
+            alt={alt}
+            onError={() => setFailed(true)}
+            className="h-full w-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03]"
+          />
+        </div>
       </div>
     );
   }

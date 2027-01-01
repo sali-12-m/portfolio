@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Mail, Phone } from "lucide-react";
+import LocalTimeBadge from "@/components/ui/LocalTimeBadge";
 import { site } from "@/data/site";
 import ThemeToggle from "./ThemeToggle";
 
@@ -48,9 +49,15 @@ export default function Footer({ contacts = null }) {
       </div>
 
       <div className="mx-auto flex max-w-[1200px] flex-col justify-between gap-4 px-5 pb-8 text-xs text-zinc-500 sm:flex-row sm:items-center sm:px-8">
-        <span>
-          &copy; {new Date().getFullYear()} {site.name}. Built with Next.js &amp; Tailwind CSS.
-        </span>
+        <div className="flex flex-wrap items-center gap-3">
+          <span>
+            &copy; {new Date().getFullYear()} {site.name}. Built with Next.js &amp; Tailwind CSS.
+          </span>
+          <span aria-hidden="true" className="hidden text-zinc-300 dark:text-zinc-700 sm:inline">
+            &middot;
+          </span>
+          <LocalTimeBadge />
+        </div>
         <div className="flex flex-wrap items-center gap-x-5 gap-y-2.5">
           {info.linkedin && (
             <a

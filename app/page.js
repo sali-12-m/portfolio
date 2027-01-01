@@ -45,7 +45,7 @@ export default async function HomePage() {
 
   return (
     <>
-      <Hero avatarUrl={avatarUrl} codeforces={codeforces} />
+      <Hero avatarUrl={avatarUrl} codeforces={codeforces} contacts={contacts} />
       <About codeforces={codeforces} />
       <ToolsLearned />
       <ProjectShowcase projects={projects} />

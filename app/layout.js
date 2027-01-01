@@ -5,6 +5,7 @@ import {
   Plus_Jakarta_Sans,
 } from "next/font/google";
 import "./globals.css";
+import DotsBackground from "@/components/layout/DotsBackground";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import { getContactInfo } from "@/lib/contact-info";
@@ -71,13 +72,14 @@ export default async function RootLayout({ children }) {
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body className="relative flex min-h-screen flex-col bg-[#F4F6FB] font-sans text-[#14192B] antialiased transition-colors duration-300 selection:bg-[#2D3562] selection:text-white dark:bg-[#050811] dark:text-[#EEF2FF] dark:selection:bg-[#572153] dark:selection:text-white">
+        <DotsBackground />
         <a
           href="#main-content"
           className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-[#2D3562] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
         >
           Skip to main content
         </a>
-        <Navbar />
+        <Navbar contacts={contacts} />
         <main id="main-content" className="flex-1">
           {children}
         </main>

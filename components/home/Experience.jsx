@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { motion, useScroll, useTransform } from "motion/react";
+import { AnimatePresence, motion, useScroll, useTransform } from "motion/react";
 import { site } from "@/data/site";
 
 export default function Experience() {
@@ -75,57 +75,63 @@ export default function Experience() {
         />
 
         <div className="space-y-10 sm:space-y-12">
-          {items.map((item, idx) => (
-            <motion.div
-              key={item.id || item.title}
-              initial={{ opacity: 0.9, y: 16 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: "some" }}
-              transition={{ duration: 0.45, delay: idx * 0.05, ease: [0.16, 1, 0.3, 1] }}
-              className="relative grid grid-cols-1 gap-3 md:grid-cols-12 md:gap-8"
-            >
-              <span
-                aria-hidden="true"
-                className="absolute -left-[22px] top-1.5 h-2.5 w-2.5 rounded-full border-2 border-[#572153] bg-[#F4F6FB] dark:border-[#E0A3D8] dark:bg-[#050811] sm:-left-[34px]"
-              />
+          <AnimatePresence mode="popLayout">
+            {items.map((item, idx) => (
+              <motion.div
+                layout
+                key={item.id || item.title}
+                initial={{ opacity: 0, y: 14 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -8 }}
+                viewport={{ once: true, amount: "some" }}
+                transition={{ duration: 0.38, delay: idx * 0.04, ease: [0.16, 1, 0.3, 1] }}
+                className="group relative grid grid-cols-1 gap-3 md:grid-cols-12 md:gap-8"
+              >
+                <span
+                  aria-hidden="true"
+                  className={`absolute -left-[22px] top-1.5 h-2.5 w-2.5 rounded-full border-2 border-[#572153] bg-[#F4F6FB] transition-transform duration-200 group-hover:scale-125 dark:border-[#E0A3D8] dark:bg-[#050811] sm:-left-[34px] ${
+                    idx === 0 ? "ring-4 ring-[#572153]/15 dark:ring-[#E0A3D8]/20" : ""
+                  }`}
+                />
 
-              <div className="md:col-span-3">
-                <div className="font-mono text-xs tabular-nums text-zinc-500 dark:text-zinc-400">
-                  {item.period}
+                <div className="md:col-span-3">
+                  <div className="font-mono text-xs tabular-nums text-zinc-500 dark:text-zinc-400">
+                    {item.period}
+                  </div>
+                  <div className="mt-1 text-xs text-zinc-500">
+                    {item.type} &middot; {item.location}
+                  </div>
                 </div>
-                <div className="mt-1 text-xs text-zinc-500">
-                  {item.type} &middot; {item.location}
-                </div>
-              </div>
 
-              <div className="border-b border-zinc-200/80 pb-8 last:border-b-0 dark:border-zinc-800/80 md:col-span-9">
-                <h3 className="font-display text-xl font-bold text-[#0B0D12] dark:text-[#F4F5F7]">
-                  {item.title}
-                </h3>
-                <div className="mt-0.5 text-sm font-medium text-[#0D395C] dark:text-[#7CC4FA]">
-                  {item.organization}
+                <div className="rounded-xl border-b border-zinc-200/80 pb-8 transition-colors last:border-b-0 dark:border-zinc-800/80 md:col-span-9">
+                  <h3 className="font-display text-xl font-bold text-[#0B0D12] transition-colors group-hover:text-[#2D3562] dark:text-[#F4F5F7] dark:group-hover:text-[#A5B4FC]">
+                    {item.title}
+                  </h3>
+                  <div className="mt-0.5 text-sm font-medium text-[#0D395C] dark:text-[#7CC4FA]">
+                    {item.organization}
+                  </div>
+                  <p className="mt-3 max-w-[65ch] text-sm leading-relaxed text-zinc-600 dark:text-zinc-400 sm:text-[15px]">
+                    {item.summary}
+                  </p>
+                  {item.highlights?.length > 0 && (
+                    <ul className="mt-3 space-y-1.5 text-sm text-zinc-600 dark:text-zinc-400">
+                      {item.highlights.map((h) => (
+                        <li key={h} className="flex items-start gap-2.5">
+                          <span
+                            aria-hidden="true"
+                            className="mt-0.5 text-zinc-400 dark:text-zinc-600"
+                          >
+                            &mdash;
+                          </span>
+                          <span>{h}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
                 </div>
-                <p className="mt-3 max-w-[65ch] text-sm leading-relaxed text-zinc-600 dark:text-zinc-400 sm:text-[15px]">
-                  {item.summary}
-                </p>
-                {item.highlights?.length > 0 && (
-                  <ul className="mt-3 space-y-1.5 text-sm text-zinc-600 dark:text-zinc-400">
-                    {item.highlights.map((h) => (
-                      <li key={h} className="flex items-start gap-2.5">
-                        <span
-                          aria-hidden="true"
-                          className="mt-0.5 text-zinc-400 dark:text-zinc-600"
-                        >
-                          &mdash;
-                        </span>
-                        <span>{h}</span>
-                      </li>
-                    ))}
-                  </ul>
-                )}
-              </div>
-            </motion.div>
-          ))}
+              </motion.div>
+            ))}
+          </AnimatePresence>
         </div>
       </div>
     </section>

@@ -1,7 +1,9 @@
 "use client";
 
 import { useState } from "react";
+import { AnimatePresence, motion } from "motion/react";
 import { AlertCircle, CheckCircle2, Loader2, Send } from "lucide-react";
+import Magnetic from "@/components/ui/Magnetic";
 
 const initialValues = {
   name: "",
@@ -219,49 +221,63 @@ export default function ContactForm() {
         />
       </div>
 
-      {status.type === "success" && (
-        <div
-          role="status"
-          aria-live="polite"
-          className="flex items-start gap-2.5 rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-900 dark:border-emerald-900 dark:bg-emerald-950/60 dark:text-emerald-200"
-        >
-          <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
-          <p>{status.text}</p>
-        </div>
-      )}
+      <AnimatePresence mode="wait">
+        {status.type === "success" && (
+          <motion.div
+            key="contact-success"
+            initial={{ opacity: 0, y: 6 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -4 }}
+            transition={{ duration: 0.2 }}
+            role="status"
+            aria-live="polite"
+            className="flex items-start gap-2.5 rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-900 dark:border-emerald-900 dark:bg-emerald-950/60 dark:text-emerald-200"
+          >
+            <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
+            <p>{status.text}</p>
+          </motion.div>
+        )}
 
-      {status.type === "error" && (
-        <div
-          role="alert"
-          className="flex items-start gap-2.5 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-900 dark:border-red-900 dark:bg-red-950/60 dark:text-red-200"
-        >
-          <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-red-700 dark:text-red-400" aria-hidden="true" />
-          <p>{status.text}</p>
-        </div>
-      )}
+        {status.type === "error" && (
+          <motion.div
+            key="contact-error"
+            initial={{ opacity: 0, y: 6 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -4 }}
+            transition={{ duration: 0.2 }}
+            role="alert"
+            className="flex items-start gap-2.5 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-900 dark:border-red-900 dark:bg-red-950/60 dark:text-red-200"
+          >
+            <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-red-700 dark:text-red-400" aria-hidden="true" />
+            <p>{status.text}</p>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       <div className="flex flex-wrap items-center justify-between gap-4 pt-1">
         <span className="text-xs text-zinc-500 dark:text-zinc-400">
           Validated with Zod &middot; rate-limited via Redis
         </span>
 
-        <button
-          type="submit"
-          disabled={submitting}
-          className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-lg bg-[#2D3562] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#572153] disabled:cursor-not-allowed disabled:opacity-60 dark:hover:bg-[#36407A] sm:w-auto"
-        >
-          {submitting ? (
-            <>
-              <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
-              <span>Sending...</span>
-            </>
-          ) : (
-            <>
-              <Send className="h-4 w-4" aria-hidden="true" />
-              <span>Send message</span>
-            </>
-          )}
-        </button>
+        <Magnetic strength={0.2} className="w-full sm:w-auto">
+          <button
+            type="submit"
+            disabled={submitting}
+            className="group inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-lg bg-[#2D3562] px-6 py-3 text-sm font-semibold text-white transition-all duration-200 hover:bg-[#572153] hover:shadow-[0_12px_26px_-10px_rgba(87,33,83,0.55)] disabled:cursor-not-allowed disabled:opacity-60 dark:hover:bg-[#36407A] sm:w-auto"
+          >
+            {submitting ? (
+              <>
+                <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+                <span>Sending...</span>
+              </>
+            ) : (
+              <>
+                <Send className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
+                <span>Send message</span>
+              </>
+            )}
+          </button>
+        </Magnetic>
       </div>
     </form>
   );

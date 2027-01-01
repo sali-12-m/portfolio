@@ -518,9 +518,21 @@ export default function ToolsLearned() {
                             className="absolute inset-0 rounded-xl bg-[#ECEEF7] dark:bg-[#1E2447]/85"
                           />
                         )}
-                        <div className="relative z-10 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-white transition-transform duration-200 group-hover:-rotate-3 group-hover:scale-110 dark:bg-[#0B0D12]">
+                        <motion.div
+                          animate={
+                            isSelected
+                              ? { y: [0, -2, 0] }
+                              : { y: 0 }
+                          }
+                          transition={
+                            isSelected
+                              ? { duration: 3.2, repeat: Infinity, ease: "easeInOut" }
+                              : undefined
+                          }
+                          className="relative z-10 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-white transition-transform duration-200 group-hover:-rotate-6 group-hover:scale-110 dark:bg-[#0B0D12]"
+                        >
                           {tool.svg}
-                        </div>
+                        </motion.div>
                         <div className="relative z-10 min-w-0">
                           <div className="truncate text-xs font-semibold text-[#0B0D12] transition-colors group-hover:text-[#2D3562] dark:text-[#F4F5F7] dark:group-hover:text-[#A5B4FC] sm:text-[13px]">
                             {tool.name}
@@ -529,6 +541,12 @@ export default function ToolsLearned() {
                             {tool.role}
                           </div>
                         </div>
+                        <span
+                          role="tooltip"
+                          className="pointer-events-none absolute -top-2 right-2 rounded-md border border-[#D5DCEB] bg-white px-1.5 py-0.5 font-mono text-[9px] font-medium text-[#2D3562] opacity-0 shadow-xs transition-all duration-150 group-hover:top-1.5 group-hover:opacity-100 dark:border-[#1D2742] dark:bg-[#0C1222] dark:text-[#A5B4FC]"
+                        >
+                          {isSelected ? "Active" : "Inspect"}
+                        </span>
                       </motion.button>
                     );
                   })}

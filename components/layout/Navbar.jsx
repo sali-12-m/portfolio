@@ -4,21 +4,25 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion, useScroll, useSpring } from "motion/react";
-import { ArrowUpRight, Menu, X } from "lucide-react";
+import { ArrowUpRight, Download, FileText, Menu, Terminal, X } from "lucide-react";
+import DeveloperTerminal from "@/components/ui/DeveloperTerminal";
+import Magnetic from "@/components/ui/Magnetic";
 import { site } from "@/data/site";
 import ThemeToggle from "./ThemeToggle";
 
 const navLinks = [
-  { label: "About", href: "/#about" },
-  { label: "Projects", href: "/#projects" },
-  { label: "Experience", href: "/#experience" },
+  { label: "About", href: "/#about", sectionId: "about" },
+  { label: "Projects", href: "/#projects", sectionId: "projects" },
+  { label: "Experience", href: "/#experience", sectionId: "experience" },
   { label: "Writing", href: "/blog" },
-  { label: "Contact", href: "/#contact" },
+  { label: "Contact", href: "/#contact", sectionId: "contact" },
 ];
 
-export default function Navbar() {
+export default function Navbar({ contacts = null }) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const [terminalOpen, setTerminalOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState("");
 
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, {
@@ -32,14 +36,62 @@ export default function Navbar() {
       if (event.key === "Escape") {
         setOpen(false);
       }
+      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
+        event.preventDefault();
+        setTerminalOpen((prev) => !prev);
+      }
     }
+
+    function handleOpenTerminal() {
+      setTerminalOpen(true);
+    }
+
     window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
+    window.addEventListener("open-dev-terminal", handleOpenTerminal);
+    return () => {
+      window.removeEventListener("keydown", handleKeyDown);
+      window.removeEventListener("open-dev-terminal", handleOpenTerminal);
+    };
   }, []);
 
-  function isActive(href) {
-    if (href.startsWith("/#")) return false;
-    return pathname === href || pathname.startsWith(`${href}/`);
+  useEffect(() => {
+    if (pathname !== "/") {
+      setActiveSection("");
+      return undefined;
+    }
+
+    const ids = ["about", "projects", "experience", "writing", "contact"];
+    const elements = ids
+      .map((id) => document.getElementById(id))
+      .filter(Boolean);
+
+    if (elements.length === 0) return undefined;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+        if (visible[0]?.target?.id) {
+          setActiveSection(visible[0].target.id);
+        }
+      },
+      { rootMargin: "-28% 0px -55% 0px", threshold: [0.1, 0.35, 0.6] }
+    );
+
+    elements.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, [pathname]);
+
+  function isActive(link) {
+    if (pathname === "/" && link.sectionId) {
+      return activeSection === link.sectionId;
+    }
+    if (pathname === "/" && link.href === "/blog" && activeSection === "writing") {
+      return true;
+    }
+    if (link.href.startsWith("/#")) return false;
+    return pathname === link.href || pathname.startsWith(`${link.href}/`);
   }
 
   return (
@@ -58,7 +110,7 @@ export default function Navbar() {
           className="hidden items-center gap-5 text-sm font-medium text-[#4A5470] dark:text-[#96A3C2] md:flex lg:gap-7"
         >
           {navLinks.map((link) => {
-            const active = isActive(link.href);
+            const active = isActive(link);
             return (
               <Link
                 key={link.href}
@@ -84,21 +136,49 @@ export default function Navbar() {
         </nav>
 
         <div className="flex shrink-0 items-center gap-3">
-          <div className="hidden items-center gap-2.5 md:flex">
+          <div className="hidden items-center gap-2 md:flex">
+            <button
+              type="button"
+              onClick={() => setTerminalOpen(true)}
+              aria-label="Open developer terminal (Ctrl+K)"
+              title="Developer terminal (⌘K / Ctrl+K)"
+              className="inline-flex h-9 cursor-pointer items-center justify-center gap-1.5 rounded-lg border border-zinc-200 px-2.5 font-mono text-xs font-medium text-zinc-700 transition-colors hover:border-[#2D3562] hover:text-[#2D3562] dark:border-zinc-800 dark:text-zinc-300 dark:hover:border-[#A5B4FC] dark:hover:text-[#A5B4FC]"
+            >
+              <Terminal className="h-3.5 w-3.5" aria-hidden="true" />
+              <span className="hidden lg:inline">⌘K</span>
+            </button>
             <ThemeToggle />
-            <a
-              href="/api/cv"
-              className="inline-flex shrink-0 items-center justify-center whitespace-nowrap rounded-lg border border-[#D5DCEB] bg-white px-3.5 py-2 text-xs font-semibold text-[#14192B] transition-colors duration-200 hover:border-[#2D3562] hover:text-[#2D3562] dark:border-[#1D2742] dark:bg-[#0C1222] dark:text-[#EEF2FF] dark:hover:border-[#A5B4FC] dark:hover:text-[#A5B4FC]"
-            >
-              Download CV
-            </a>
-            <Link
-              href="/#contact"
-              className="inline-flex shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-lg bg-[#2D3562] px-4 py-2 text-xs font-semibold text-white transition-colors duration-200 hover:bg-[#572153] dark:hover:bg-[#36407A]"
-            >
-              <span>Let&apos;s talk</span>
-              <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-            </Link>
+            <Magnetic strength={0.2}>
+              <a
+                href="/api/cv"
+                className="group relative inline-flex shrink-0 items-center justify-center gap-2 overflow-hidden whitespace-nowrap rounded-lg border border-[#D5DCEB] bg-white px-3 py-1.5 text-xs font-semibold text-[#14192B] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#2D3562]/70 hover:shadow-[0_10px_24px_-12px_rgba(45,53,98,0.45)] dark:border-[#1D2742] dark:bg-[#0C1222] dark:text-[#EEF2FF] dark:hover:border-[#7CC4FA]/70 dark:hover:shadow-[0_10px_24px_-12px_rgba(124,196,250,0.3)]"
+              >
+                <span
+                  aria-hidden="true"
+                  className="jewel-gradient pointer-events-none absolute inset-x-0 top-0 h-[2px] opacity-0 transition-opacity duration-200 group-hover:opacity-100"
+                />
+                <span className="flex h-5 w-5 items-center justify-center rounded-md bg-[#ECEEF7] text-[#2D3562] transition-transform duration-200 group-hover:-rotate-6 group-hover:scale-110 dark:bg-[#1E2447] dark:text-[#A5B4FC]">
+                  <FileText className="h-3 w-3" aria-hidden="true" />
+                </span>
+                <span>Download CV</span>
+                <Download
+                  className="h-3.5 w-3.5 text-[#0D395C] transition-transform duration-200 group-hover:translate-y-0.5 dark:text-[#7CC4FA]"
+                  aria-hidden="true"
+                />
+              </a>
+            </Magnetic>
+            <Magnetic strength={0.22}>
+              <Link
+                href="/#contact"
+                className="group inline-flex shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-lg bg-[#2D3562] px-4 py-2 text-xs font-semibold text-white transition-all duration-200 hover:bg-[#572153] hover:shadow-[0_10px_22px_-10px_rgba(87,33,83,0.6)] dark:hover:bg-[#36407A]"
+              >
+                <span>Let&apos;s talk</span>
+                <ArrowUpRight
+                  className="h-3.5 w-3.5 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                  aria-hidden="true"
+                />
+              </Link>
+            </Magnetic>
           </div>
 
           <button
@@ -153,15 +233,34 @@ export default function Navbar() {
               <a
                 href="/api/cv"
                 onClick={() => setOpen(false)}
-                className="flex-1 whitespace-nowrap rounded-lg border border-zinc-300 bg-white px-4 py-2.5 text-center text-sm font-semibold text-[#0B0D12] dark:border-zinc-700 dark:bg-zinc-900 dark:text-[#F4F5F7]"
+                className="inline-flex flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-lg border border-[#D5DCEB] bg-white px-4 py-2.5 text-center text-sm font-semibold text-[#14192B] dark:border-[#1D2742] dark:bg-[#0C1222] dark:text-[#EEF2FF]"
               >
-                Download CV
+                <FileText className="h-4 w-4 text-[#2D3562] dark:text-[#A5B4FC]" aria-hidden="true" />
+                <span>Download CV</span>
+                <Download className="h-3.5 w-3.5 text-[#0D395C] dark:text-[#7CC4FA]" aria-hidden="true" />
               </a>
+              <button
+                type="button"
+                onClick={() => {
+                  setOpen(false);
+                  setTerminalOpen(true);
+                }}
+                aria-label="Open developer terminal"
+                className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-zinc-200 px-3.5 py-2.5 font-mono text-sm font-medium text-zinc-700 dark:border-zinc-800 dark:text-zinc-300"
+              >
+                <Terminal className="h-4 w-4" aria-hidden="true" />
+              </button>
               <ThemeToggle showLabel />
             </div>
           </motion.div>
         )}
       </AnimatePresence>
+
+      <DeveloperTerminal
+        open={terminalOpen}
+        onClose={() => setTerminalOpen(false)}
+        contacts={contacts}
+      />
     </header>
   );
 }
